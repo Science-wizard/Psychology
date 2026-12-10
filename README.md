@@ -1,6 +1,8 @@
 # Psychology — Zero to Hero
 
-**PsycheLab: a free, beginner-first psychology course as a single static site.**
+**🌐 Live site: https://science-wizard.github.io/Psychology/**
+
+**PsycheLab: a free, beginner-first psychology course as a single static site** — 10 modules from foundations to mental health, the Five Factor (OCEAN) personality lab, 24 cognitive biases, a brain explorer, famous experiments, a bias quiz and a glossary.
 
 Site lives in `docs/` and is ready for GitHub Pages: **Settings → Pages → Deploy from branch → `main` / `/docs`**. No build step, no dependencies, no CI.
 
