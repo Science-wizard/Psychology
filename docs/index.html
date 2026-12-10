@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PsycheLab — Psychology from Zero to Hero</title>
+<meta name="description" content="Learn psychology from absolute zero to hero: brain, learning, memory, cognitive biases, the Five Factor Model of personality, social psychology, development and mental health — with interactive labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">Ψ</span> Psyche<span>Lab</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#path">Learning path</a>
+    <a href="#brain">Brain explorer</a>
+    <a href="#ocean">Five Factor Lab</a>
+    <a href="#biases">Cognitive biases</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+  <div class="progress-chip" title="Your course progress"><span id="chipPct">0%</span><div class="chip-bar"><i id="chipBar"></i></div><a href="#path">Continue →</a></div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="neural" aria-hidden="true"></canvas>
+  <div class="hero-glow glow-a"></div><div class="hero-glow glow-b"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">✦ Zero → Hero · No prerequisites · Just curiosity</p>
+      <h1>Understand<br><em>the mind</em><br>you live in.</h1>
+      <p class="hero-sub">Psychology from absolute zero to hero — the brain, learning, memory, <strong>cognitive biases</strong>, the <strong>Five Factor Model of personality</strong>, social influence, development and mental health. Ten modules. Forty lessons. Interactive labs. One very interesting head.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#lesson">▶ Start Module 01</a>
+        <a class="btn btn-ghost" href="#ocean">🎭 Five Factor Lab</a>
+        <a class="btn btn-ghost" href="#biases">🪤 Spot the biases</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>10</strong><span>modules</span></div>
+        <div><strong>40</strong><span>lessons</span></div>
+        <div><strong>24</strong><span>biases decoded</span></div>
+        <div><strong>OCEAN</strong><span>personality lab</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="brain-wrap">
+        <svg viewBox="0 0 420 340" class="brain-svg">
+          <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cf6"/><stop offset="1" stop-color="#f2718c"/></linearGradient></defs>
+          <path d="M210 38c-22-24-66-26-92-4C84 58 66 84 74 112 44 134 36 178 56 208c-8 36 18 68 54 74 22 24 64 28 92 10 28 16 68 12 88-12 34-6 56-36 48-68 20-30 12-72-16-92 6-28-10-58-38-68-24-24-52-30-74-14z" fill="url(#bg1)" opacity=".92"/>
+          <path d="M120 110c30-18 66-6 84 22M96 176c34 10 68-2 88-30M250 84c26 14 38 42 30 70M236 196c-24 16-56 14-80-4M178 122c-16 26-14 58 4 84" stroke="#0f0e1a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".28"/>
+          <circle cx="150" cy="140" r="7" fill="#fff"/><circle cx="228" cy="112" r="6" fill="#fff"/><circle cx="262" cy="196" r="7" fill="#fff"/><circle cx="150" cy="228" r="6" fill="#fff"/>
+        </svg>
+        <span class="bubble b1">💭 “Why do I do that?”</span>
+        <span class="bubble b2">🧠 86 billion neurons</span>
+        <span class="bubble b3">🎭 O · C · E · A · N</span>
+        <span class="bubble b4">🪤 24 biases</span>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</section>
+
+<!-- HOW THIS COURSE WORKS -->
+<section class="strip">
+  <div class="wrap strip-grid">
+    <div><span>01</span><h3>Read</h3><p>Plain-English lessons with real-life examples — no jargon walls.</p></div>
+    <div><span>02</span><h3>Try it</h3><p>Every lesson ends with a 2-minute exercise you can do today.</p></div>
+    <div><span>03</span><h3>Explore labs</h3><p>Brain explorer, Five Factor radar lab, bias detective quiz.</p></div>
+    <div><span>04</span><h3>Track progress</h3><p>Mark lessons complete — your journey saves in this browser.</p></div>
+  </div>
+</section>
+
+<!-- LESSON READER -->
+<section id="lesson" class="section">
+  <div class="wrap">
+    <p class="eyebrow dark">📖 Lesson reader</p>
+    <h2 class="section-title">Your current lesson</h2>
+    <p class="section-sub">Click any lesson on the path below — or use next/previous. Mark it complete to light up your progress.</p>
+    <article class="reader" id="reader">
+      <p class="reader-empty">Pick a lesson from the path below to begin. Module 01, Lesson 1 is a fine place to start.</p>
+    </article>
+  </div>
+</section>
+
+<!-- LEARNING PATH -->
+<section id="path" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow dark">🗺️ The full journey</p>
+    <h2 class="section-title">Zero to hero — ten modules, start to finish</h2>
+    <div class="path-tools">
+      <p class="section-sub" id="pathProgress">0 of 40 lessons complete</p>
+      <input id="lessonSearch" type="search" placeholder="🔎 Search lessons… (try “memory” or “freud”)” aria-label="Search lessons">
+    </div>
+    <div id="modules"></div>
+  </div>
+</section>
+
+<!-- BRAIN EXPLORER -->
+<section id="brain" class="section">
+  <div class="wrap">
+    <p class="eyebrow dark">🧠 Interactive anatomy</p>
+    <h2 class="section-title">Brain explorer</h2>
+    <p class="section-sub">Click a region — on the brain or in the list — to see what it does and how you can feel it working.</p>
+    <div class="brain-grid">
+      <div class="brain-stage">
+        <svg viewBox="0 0 460 360" class="brain-explorer-svg" id="brainSvg" role="img" aria-label="Interactive brain diagram"></svg>
+        <p class="brain-hint">👆 Tap a coloured region</p>
+      </div>
+      <div>
+        <div id="regionList" class="region-list"></div>
+        <article class="region-card" id="regionCard"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIVE FACTOR LAB -->
+<section id="ocean" class="section ocean-section">
+  <div class="wrap">
+    <p class="eyebrow">🎭 Personality laboratory</p>
+    <h2 class="section-title light">The Five Factor Model — OCEAN</h2>
+    <p class="section-sub light">The most replicated map of personality in science. Move the sliders honestly (this is a learning sketch, not a clinical test), watch your radar grow, and read what each trait predicts.</p>
+
+    <div class="ocean-grid">
+      <div class="ocean-card">
+        <h3>Your sliders</h3>
+        <div id="sliders"></div>
+        <div class="ocean-actions">
+          <button class="btn btn-small" id="oceanPreset" type="button">🎲 Surprise me</button>
+          <button class="btn btn-small ghost-light" id="oceanReset" type="button">Reset to 50</button>
+          <button class="btn btn-small ghost-light" id="oceanCopy" type="button">📋 Copy my profile</button>
+        </div>
+        <p class="tiny" id="copyMsg" role="status"></p>
+      </div>
+      <div class="ocean-card radar-card">
+        <h3>Your OCEAN radar</h3>
+        <svg id="radar" viewBox="0 0 320 320" class="radar-svg" role="img" aria-label="Personality radar chart"></svg>
+        <div id="oceanSummary" class="ocean-summary"></div>
+      </div>
+    </div>
+
+    <div class="ocean-traits" id="oceanTraits"></div>
+
+    <div class="note-card">
+      <h4>⚠️ Honest limits</h4>
+      <p>Real Big Five inventories (like the NEO or BFI-2) use validated items with reversed questions and norms. This lab teaches you the model by letting you <em>play</em> with it. Your profile here is a sketch for reflection — not a diagnosis, not a hiring tool, not a destiny. Traits describe tendencies across situations; you remain the author of your choices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BIASES -->
+<section id="biases" class="section">
+  <div class="wrap">
+    <p class="eyebrow dark">🪤 Mental traps</p>
+    <h2 class="section-title">Cognitive biases, decoded</h2>
+    <p class="section-sub">24 predictable thinking errors — what they are, an example you'll recognise, and the antidote. Click any card for the full breakdown.</p>
+    <div class="chips" id="biasChips" role="tablist" aria-label="Filter biases"></div>
+    <div class="bias-grid" id="biasGrid"></div>
+  </div>
+</section>
+
+<!-- EXPERIMENTS -->
+<section id="experiments" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow dark">🔬 The classics</p>
+    <h2 class="section-title">Famous experiments — and their ethics</h2>
+    <p class="section-sub">The studies that built psychology, what modern replications taught us, and why ethics rules exist. Read the classics critically.</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="section">
+  <div class="wrap narrow">
+    <p class="eyebrow dark">🎓 Bias detective</p>
+    <h2 class="section-title">Spot the bias — quiz</h2>
+    <p class="section-sub">Eight scenarios. Eight traps. Instant explanations. Score 6+ and you're officially harder to fool.</p>
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow dark">📚 Reference</p>
+    <h2 class="section-title">Glossary</h2>
+    <p class="section-sub">The vocabulary of the whole course, in one searchable place.</p>
+    <input id="glossarySearch" type="search" class="glossary-search" placeholder="🔎 Search terms… (try “conditioning” or “trait”)" aria-label="Search glossary">
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+</section>
+
+<!-- CAPSTONE / CTA -->
+<section class="cta-section">
+  <div class="wrap">
+    <div class="cta-card">
+      <p class="eyebrow">🏆 Hero move</p>
+      <h2>Finish by becoming a researcher</h2>
+      <p>Module 10 ends with your capstone: design a tiny ethical experiment about your own question — hypothesis, variable, consent, measure, prediction — and run it this week. That's the difference between knowing psychology and <em>doing</em> it.</p>
+      <div class="hero-ctas center">
+        <a class="btn btn-primary" href="#path">See the full path ↑</a>
+        <a class="btn btn-ghost dark-ghost" href="#quiz">Take the quiz</a>
+      </div>
+      <p class="disclaimer">Educational content only — not medical or psychological diagnosis or treatment. If you or someone you know is struggling, please reach out to a qualified professional or a local crisis helpline.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div><a class="brand" href="#top"><span class="brand-mark">Ψ</span> Psyche<span>Lab</span></a><p>Psychology from zero to hero — brain, biases, personality &amp; beyond.</p></div>
+    <nav aria-label="Footer">
+      <a href="#path">Learning path</a><a href="#brain">Brain explorer</a><a href="#ocean">Five Factor Lab</a><a href="#biases">Biases</a><a href="#experiments">Experiments</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
+    </nav>
+    <p class="tiny">Built as a single static site in <code>docs/</code> for GitHub Pages (main branch). Progress saves locally in your browser.</p>
+  </div>
+</footer>
+
+<!-- Bias detail modal -->
+<div class="modal-backdrop" id="biasModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Bias details">
+    <button class="modal-close" id="biasClose" aria-label="Close">✕</button>
+    <div id="biasModalBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
