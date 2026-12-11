@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PsycheLab — Psychology from Zero to Hero | Gestalt, Mind & Concepts</title>
-<meta name="description" content="Learn psychology from zero to hero through Gestalt principles: live demos of proximity, closure, figure-ground and common fate, visuals of how thinking works, 90 deep-dive concepts, the Five Factor (OCEAN) lab, 24 cognitive biases, brain explorer and more.">
+<meta name="description" content="Learn psychology from zero to hero through Gestalt principles: live demos of proximity, closure, figure-ground and common fate, visuals of how thinking works, 150 deep-dive concepts, the Five Factor (OCEAN) lab, 24 cognitive biases, brain explorer and more.">
 <meta name="theme-color" content="#191423">
 <link rel="canonical" href="https://science-wizard.github.io/Psychology/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://science-wizard.github.io/Psychology/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="PsycheLab — Psychology from Zero to Hero">
-<meta name="twitter:description" content="Learn psychology from absolute zero to hero with interactive labs: Gestalt laws you can flip, thinking visuals, 90 deep concepts, Five Factor radar, brain explorer, 24 cognitive biases and more.">
+<meta name="twitter:description" content="Learn psychology from absolute zero to hero with interactive labs: Gestalt laws you can flip, thinking visuals, 150 deep concepts, Five Factor radar, brain explorer, 24 cognitive biases and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
         <li><b>Complete</b><span>gaps become objects</span></li>
         <li><b>Interpret</b><span>signals become meaning</span></li>
       </ol>
-      <p class="hero-sub">Move your cursor through the field of dots — they gather, link and light up, exactly like thoughts grouping into ideas. Then flip the <strong>Gestalt laws live</strong>, watch attention switch on and off, and go deep on <strong>90 psychological concepts</strong> across 10 modules, 40 lessons and interactive labs.</p>
+      <p class="hero-sub">Move your cursor through the field of dots — they gather, link and light up, exactly like thoughts grouping into ideas. Then flip the <strong>Gestalt laws live</strong>, watch attention switch on and off, and go deep on <strong>150 psychological concepts</strong> across 10 modules, 40 lessons and interactive labs.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#gestalt">◎ Play with Gestalt laws</a>
         <a class="btn btn-ghost" href="#lesson">▶ Start Module 01</a>
@@ -66,7 +66,7 @@
         <div><strong>10</strong><span>modules</span></div>
         <div><strong>40</strong><span>lessons</span></div>
         <div><strong>8</strong><span>Gestalt laws, live</span></div>
-        <div><strong>90</strong><span>concepts in depth</span></div>
+        <div><strong>150</strong><span>concepts in depth</span></div>
         <div><strong>24</strong><span>biases decoded</span></div>
       </div>
     </div>
@@ -224,6 +224,22 @@
         <div class="emo-detail" id="emoDetail" aria-live="polite"></div>
       </div>
     </article>
+
+    <article class="think-card habit-card">
+      <div class="habit-grid">
+        <div>
+          <p class="think-kicker" style="color:#0e9a7b">● Habit Loop Lab</p>
+          <h3>Every habit is a loop with four stations</h3>
+          <p class="think-task">Cue → craving → response → reward, spinning thousands of times until the loop runs itself. Tap a station — or let it cycle — and learn where to break in. Lesson 4-4.</p>
+          <div class="wheel-wrap" id="habitWheel" role="group" aria-label="Interactive habit loop diagram"></div>
+        </div>
+        <div>
+          <div class="emo-detail" id="habitDetail" aria-live="polite"></div>
+          <button type="button" class="btn btn-small" id="habitAuto" style="margin-top:14px">⏸ Pause auto-cycle</button>
+          <p class="tiny" style="margin-top:12px">Willpower fights the loop head-on; loop-design rewires it. Change one station at a time and measure for a week.</p>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -308,6 +324,8 @@
     <div class="ocean-grid">
       <div class="ocean-card">
         <h3>Your sliders</h3>
+        <p class="tiny" style="color:#bdb4e2;margin:-8px 0 10px">Try a combination sketch — profiles, not boxes. Traits combine like ingredients.</p>
+        <div class="ocean-presets" id="oceanPresets" role="group" aria-label="Example OCEAN profiles"></div>
         <div id="sliders"></div>
         <div class="ocean-actions">
           <button class="btn btn-small" id="oceanPreset" type="button">🎲 Surprise me</button>
@@ -353,8 +371,9 @@
 <section id="concepts" class="section alt reveal">
   <div class="wrap">
     <p class="eyebrow dark">🔍 Concept atlas · Deep dives</p>
-    <h2 class="section-title">90 psychological concepts, in detail</h2>
-    <p class="section-sub">Psychology is an ocean — this atlas now holds 90 landmark ideas with their inventors, mechanisms, real examples and why they still matter. Filter by domain, search by name, roll for a random deep dive — and jump straight into the linked lesson.</p>
+    <h2 class="section-title">150 psychological concepts, in detail</h2>
+    <p class="section-sub">Psychology is an ocean — this atlas now holds 150 landmark ideas with their inventors, mechanisms, real examples and why they still matter. Tap an orbit, filter by domain, search by name, roll for a random deep dive — and jump straight into the linked lesson.</p>
+    <div class="orbits-wrap" id="domainOrbits" aria-label="Concept counts by domain — tap to filter"></div>
     <div class="path-tools">
       <p class="section-sub" id="conceptCount" role="status"></p>
       <input id="conceptSearch" type="search" placeholder="🔎 Search concepts… (try “helplessness” or “Vygotsky”)" aria-label="Search concepts">

@@ -445,3 +445,23 @@ footer p{color:#8f89b8;font-size:.92rem}
   .hist-grid,.persp-panel,.persp-cols{grid-template-columns:1fr}
   .persp-icon{width:72px;height:72px;font-size:2rem}
 }
+
+/* ---------- atlas orbits, habit loop, ocean presets ---------- */
+.concept-card{border-top:7px solid var(--domain)}
+.concept-card.open{box-shadow:6px 6px 0 var(--domain)}
+.orbits-wrap{margin:26px 0 6px}
+.orbits-wrap svg{width:100%;height:auto;display:block}
+.orbit-g{cursor:pointer}
+.orbit-g:hover circle{filter:brightness(1.18)}
+.habit-card{margin-top:20px}
+.habit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+.habit-node{cursor:pointer}
+.habit-node:hover circle:first-child{filter:brightness(1.12)}
+.habit-ring{transform-box:fill-box;transform-origin:center;animation:spin 28s linear infinite}
+.ocean-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.preset-btn{border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:7px 13px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s}
+.preset-btn:hover{border-color:var(--mustard);color:var(--mustard)}
+
+@media(max-width:1080px){
+  .habit-grid{grid-template-columns:1fr}
+}

@@ -6,7 +6,7 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 /* ---------- marquee ---------- */
-const words = ["◎ Gestalt laws","⬤ Proximity · Similarity · Closure","🧠 Brain & body","🔦 Attention spotlight","🐢 System 1 vs 2","🪤 Cognitive biases","🎭 Five Factor Model","🔍 90 deep concepts","👥 Social psychology","🌱 Development","🏆 Mental health","🔬 Experiments"];
+const words = ["◎ Gestalt laws","⬤ Proximity · Similarity · Closure","🧠 Brain & body","🔦 Attention spotlight","🐢 System 1 vs 2","🪤 Cognitive biases","🎭 Five Factor Model","🔍 150 deep concepts","👥 Social psychology","🌱 Development","🏆 Mental health","🔬 Experiments"];
 $("#marquee").innerHTML = (words.concat(words)).map(w=>`<span>${w}</span><span>✦</span>`).join("");
 
 /* ---------- neural canvas ---------- */
@@ -505,6 +505,7 @@ function renderConcepts(){
     btn.textContent=open?"Close ↑":"Deep dive ↓";
   }));
   grid.querySelectorAll("[data-clesson]").forEach(btn=>btn.addEventListener("click",()=>openLesson(btn.dataset.clesson,true)));
+  renderDomainOrbits();
 }
 const cs=$("#conceptSearch"); if(cs) cs.addEventListener("input",e=>{conceptQuery=e.target.value;renderConcepts();});
 
@@ -662,6 +663,91 @@ if(cr) cr.addEventListener("click",()=>{
   if(card){ card.classList.add("open"); const b=card.querySelector("[data-cdeep]"); if(b) b.textContent="Close ↑"; card.scrollIntoView({behavior:"smooth",block:"center"}); }
 });
 
+/* ---------- domain orbits (atlas visual) ---------- */
+const ORBIT_SHORT={"Foundations":"Foundations","Gestalt & Perception":"Gestalt","Brain & Body":"Brain & Body","Learning":"Learning","Memory & Thinking":"Memory","Personality":"Personality","Social":"Social","Development":"Development","Motivation & Emotion":"Motivation","Therapy & Wellbeing":"Therapy"};
+function renderDomainOrbits(){
+  const el=$("#domainOrbits"); if(!el||typeof CONCEPTS==="undefined") return;
+  const domains=[...new Set(CONCEPTS.map(c=>c.domain))];
+  const xs=[120,300,480,660,840], ys=[74,172];
+  let s=`<svg viewBox="0 0 960 252" role="img" aria-label="Number of concepts in each of the ten domains">`;
+  s+=`<ellipse cx="480" cy="124" rx="438" ry="104" fill="none" stroke="rgba(25,20,35,.22)" stroke-width="2" stroke-dasharray="3 9"/>`;
+  domains.forEach((d,i)=>{
+    const n=CONCEPTS.filter(c=>c.domain===d).length;
+    const r=Math.round(20+n*1.15), x=xs[i%5], y=ys[Math.floor(i/5)], col=CONCEPT_COLORS[d]||"#5b4bc4";
+    const active=conceptCat===d;
+    s+=`<g class="orbit-g" data-orbit="${esc(d)}"><title>${esc(d)}: ${n} concepts</title>
+      <circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="${active?"#f2b705":"#191423"}" stroke-width="${active?5:2.5}"/>
+      <text x="${x}" y="${y+2}" text-anchor="middle" dominant-baseline="middle" font-family="Fraunces" font-weight="800" font-size="21" fill="#fff">${n}</text>
+      <text x="${x}" y="${y+r+17}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#191423" font-family="Space Grotesk">${esc(ORBIT_SHORT[d]||d)}</text></g>`;
+  });
+  s+=`</svg>`;
+  el.innerHTML=s;
+  el.querySelectorAll("[data-orbit]").forEach(g=>g.addEventListener("click",()=>{conceptCat=g.dataset.orbit;renderConcepts();}));
+}
+
+/* ---------- habit loop lab ---------- */
+const HABITS=[
+ {icon:"👀",name:"Cue",color:"#b97d05",soft:"#fff3d6",desc:"A trigger the brain notices: a time, place, emotion or notification sound. Repetition gives cues their power — they are the loop's on-switch, firing before any conscious decision.",tip:"Make good cues obvious and bad cues invisible. Phone in another room beats willpower every time."},
+ {icon:"💭",name:"Craving",color:"#e94f37",soft:"#fdecea",desc:"The motivational surge — strictly, craving is for the state change the reward promises, not the reward itself. Dopamine “wanting” peaks here, before any payoff arrives.",tip:"Ride the wave: cravings crest and pass within minutes. Delay, breathe, surf — the tide goes out on its own."},
+ {icon:"🏃",name:"Response",color:"#2b50aa",soft:"#e3ecff",desc:"The habit act itself. Repetition chunks the sequence in the basal ganglia until it runs below conscious effort — efficient, and stubborn for the same reason.",tip:"Shrink the first step until starting feels trivial (the 2-minute rule). Design the response; motivation follows action."},
+ {icon:"🏆",name:"Reward",color:"#0e9a7b",soft:"#dcf5ec",desc:"The payoff that teaches the brain to repeat the loop — relief, pleasure or a progress signal. Immediate rewards teach powerfully; delayed ones compete poorly against instant loops.",tip:"Reward instantly and honestly: tick the calendar, pair it with coffee, mark the streak. Satisfying closes the loop."}
+];
+let habitIdx=0;
+let habitAuto=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function renderHabitLoop(){
+  const wheel=$("#habitWheel"), detail=$("#habitDetail"), btn=$("#habitAuto"); if(!wheel||!detail) return;
+  const cx=180, cy=158, R=104;
+  let s=`<svg viewBox="0 0 360 332" role="img" aria-label="Habit loop diagram: cue, craving, response, reward">`;
+  s+=`<circle class="habit-ring" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#191423" stroke-width="3" stroke-dasharray="7 10" opacity=".45"/>`;
+  HABITS.forEach((h,i)=>{
+    const a=(-90+i*90)*Math.PI/180, x=cx+R*Math.cos(a), y=cy+R*Math.sin(a), active=i===habitIdx;
+    s+=`<g class="habit-node" data-habit="${i}"><title>${h.name}</title>
+      <circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="37" fill="${h.soft}" stroke="${h.color}" stroke-width="${active?5:2.5}"/>
+      <text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle" dominant-baseline="middle" font-size="27">${h.icon}</text>
+      <text x="${x.toFixed(0)}" y="${(y+56).toFixed(0)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${active?h.color:"#191423"}" font-family="Space Grotesk">${i+1} · ${h.name.toUpperCase()}</text></g>`;
+  });
+  s+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="16" fill="#191423">THE LOOP</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="11" font-weight="700" fill="#6f6a86">runs itself</text></svg>`;
+  wheel.innerHTML=s;
+  const h=HABITS[habitIdx];
+  detail.innerHTML=`<h4>${h.icon} ${habitIdx+1} · ${h.name}</h4><p class="emo-job">${h.desc}</p><p><b>Redesign move:</b> ${h.tip}</p>`;
+  if(btn) btn.textContent=habitAuto?"⏸ Pause auto-cycle":"▶ Auto-cycle the loop";
+  wheel.querySelectorAll("[data-habit]").forEach(n=>n.addEventListener("click",()=>{habitIdx=+n.dataset.habit;habitAuto=false;renderHabitLoop();}));
+}
+const habitBtn=$("#habitAuto");
+if(habitBtn) habitBtn.addEventListener("click",()=>{habitAuto=!habitAuto;renderHabitLoop();});
+setInterval(()=>{ if(habitAuto && $("#habitWheel")){ habitIdx=(habitIdx+1)%HABITS.length; renderHabitLoop(); } },2400);
+
+/* ---------- OCEAN archetype presets ---------- */
+const OCEAN_PROFILES=[
+ {name:"🧭 The Explorer",vals:{O:88,C:35,E:72,A:45,N:40}},
+ {name:"🏗️ The Builder",vals:{O:35,C:90,E:40,A:55,N:28}},
+ {name:"🤝 The Harmoniser",vals:{O:55,C:60,E:50,A:92,N:35}},
+ {name:"🔭 The Philosopher",vals:{O:92,C:55,E:25,A:60,N:50}},
+ {name:"⚡ The Sprinter",vals:{O:70,C:30,E:85,A:35,N:70}}
+];
+function renderOceanPresets(){
+  const el=$("#oceanPresets"); if(!el) return;
+  el.innerHTML=OCEAN_PROFILES.map((p,i)=>`<button type="button" class="preset-btn" data-preset="${i}">${p.name}</button>`).join("");
+  el.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{
+    Object.assign(oceanState, OCEAN_PROFILES[+b.dataset.preset].vals);
+    renderSliders(); renderRadar();
+  }));
+}
+
+/* ---------- hero count-up ---------- */
+function animateHeroStats(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  $$(".hero-stats strong").forEach(el=>{
+    const target=parseInt(el.textContent,10); if(isNaN(target)) return;
+    const t0=performance.now(), dur=1100;
+    (function tick(t){
+      const p=Math.min(1,(t-t0)/dur);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}
+
 /* ---------- init ---------- */
 refreshProgress();
 renderModules();
@@ -675,7 +761,10 @@ renderMem(0);
 renderConcepts();
 renderPersp();
 renderEmotionWheel();
+renderHabitLoop();
+renderOceanPresets();
 renderMaturity();
+animateHeroStats();
 initReveal();
 openLesson("1-1",false);
 })();
