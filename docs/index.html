@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PsycheLab — Psychology from Zero to Hero | Gestalt, Mind & Concepts</title>
-<meta name="description" content="Learn psychology from zero to hero through Gestalt principles: live demos of proximity, closure, figure-ground and common fate, visuals of how thinking works, 36 deep-dive concepts, the Five Factor (OCEAN) lab, 24 cognitive biases, brain explorer and more.">
+<meta name="description" content="Learn psychology from zero to hero through Gestalt principles: live demos of proximity, closure, figure-ground and common fate, visuals of how thinking works, 90 deep-dive concepts, the Five Factor (OCEAN) lab, 24 cognitive biases, brain explorer and more.">
 <meta name="theme-color" content="#191423">
 <link rel="canonical" href="https://science-wizard.github.io/Psychology/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://science-wizard.github.io/Psychology/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="PsycheLab — Psychology from Zero to Hero">
-<meta name="twitter:description" content="Learn psychology from absolute zero to hero with interactive labs: Gestalt laws you can flip, thinking visuals, 36 deep concepts, Five Factor radar, brain explorer, 24 cognitive biases and more.">
+<meta name="twitter:description" content="Learn psychology from absolute zero to hero with interactive labs: Gestalt laws you can flip, thinking visuals, 90 deep concepts, Five Factor radar, brain explorer, 24 cognitive biases and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +29,7 @@
   <nav class="topnav" aria-label="Main">
     <a href="#gestalt">Gestalt</a>
     <a href="#thinking">Thinking</a>
+    <a href="#lenses">Lenses</a>
     <a href="#path">Path</a>
     <a href="#brain">Brain</a>
     <a href="#ocean">OCEAN Lab</a>
@@ -55,7 +56,7 @@
         <li><b>Complete</b><span>gaps become objects</span></li>
         <li><b>Interpret</b><span>signals become meaning</span></li>
       </ol>
-      <p class="hero-sub">Move your cursor through the field of dots — they gather, link and light up, exactly like thoughts grouping into ideas. Then flip the <strong>Gestalt laws live</strong>, watch attention switch on and off, and go deep on <strong>36 psychological concepts</strong> across 10 modules, 40 lessons and interactive labs.</p>
+      <p class="hero-sub">Move your cursor through the field of dots — they gather, link and light up, exactly like thoughts grouping into ideas. Then flip the <strong>Gestalt laws live</strong>, watch attention switch on and off, and go deep on <strong>90 psychological concepts</strong> across 10 modules, 40 lessons and interactive labs.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#gestalt">◎ Play with Gestalt laws</a>
         <a class="btn btn-ghost" href="#lesson">▶ Start Module 01</a>
@@ -65,7 +66,7 @@
         <div><strong>10</strong><span>modules</span></div>
         <div><strong>40</strong><span>lessons</span></div>
         <div><strong>8</strong><span>Gestalt laws, live</span></div>
-        <div><strong>36</strong><span>concepts in depth</span></div>
+        <div><strong>90</strong><span>concepts in depth</span></div>
         <div><strong>24</strong><span>biases decoded</span></div>
       </div>
     </div>
@@ -210,6 +211,46 @@
         <p class="tiny">Kahneman's two systems run every bias in Module 06. Lesson 6-1.</p>
       </article>
     </div>
+
+    <article class="think-card emotion-card">
+      <div class="emotion-grid">
+        <div>
+          <p class="think-kicker" style="color:#d84f8a">● Emotions — Plutchik's wheel</p>
+          <h3>Eight feelings, endlessly blended</h3>
+          <p class="think-task">Tap a segment of the wheel. Primary emotions combine like colours — joy + trust = love, anger + anticipation = aggressiveness. Feelings are not noise; each is a job description with a body signal and a regulation move.</p>
+          <div class="wheel-wrap" id="emotionWheel" role="group" aria-label="Interactive emotion wheel"></div>
+          <p class="tiny">Inner ring = milder intensity, outer ring = stronger. Based on Plutchik (1980). Lesson 9-4.</p>
+        </div>
+        <div class="emo-detail" id="emoDetail" aria-live="polite"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LENSES & TIMELINE -->
+<section id="lenses" class="section lenses-section reveal">
+  <div class="wrap">
+    <p class="eyebrow dark">🔍🔬 Seven lenses · 150 years</p>
+    <h2 class="section-title">Seven lenses, one elephant</h2>
+    <p class="section-sub">Psychology's perspectives are flashlights on the same elephant: each illuminates structure the others miss, and each casts its own shadow. Take one behaviour — checking your phone for the 40th time today — and rotate the lenses:</p>
+
+    <div class="persp-btns" id="perspBtns" role="group" aria-label="Psychological perspectives"></div>
+    <article class="persp-panel" id="perspPanel" aria-live="polite"></article>
+
+    <h3 class="hist-title">A street you can walk in ten stops — the history of psychology</h3>
+    <div class="hist-line" aria-hidden="true"></div>
+    <div class="hist-grid">
+      <div><span class="hist-year">1879</span><h4>Wundt opens the first lab</h4><p>Leipzig: psychology becomes experimental science. Structuralism asks what the mind is made of.</p></div>
+      <div><span class="hist-year">1890</span><h4>James publishes the Principles</h4><p>Functionalism asks what the mind is for. Stream of consciousness, habit, emotion theory.</p></div>
+      <div><span class="hist-year">1912</span><h4>Gestalt is born</h4><p>Wertheimer's phi phenomenon in Frankfurt: perception organises, never merely records.</p></div>
+      <div><span class="hist-year">1913</span><h4>Watson's behaviourist manifesto</h4><p>Only observable behaviour counts. The mind goes underground for four decades.</p></div>
+      <div><span class="hist-year">1920s–50s</span><h4>Psychoanalysis &amp; humanism</h4><p>Freud sweeps culture; Rogers and Maslow answer with growth, self and actualisation.</p></div>
+      <div><span class="hist-year">1956–67</span><h4>The cognitive revolution</h4><p>Miller's 7±2, Chomsky vs Skinner, Neisser's Cognitive Psychology: the mind returns as computer.</p></div>
+      <div><span class="hist-year">1960s–70s</span><h4>Social &amp; cognitive therapy</h4><p>Bandura, attribution theory, Beck and Ellis: thoughts become measurable — and treatable.</p></div>
+      <div><span class="hist-year">1980s–90s</span><h4>Brain imaging blossoms</h4><p>PET then fMRI let psychology watch cognition happen; localisation meets networks.</p></div>
+      <div><span class="hist-year">1998</span><h4>Positive psychology</h4><p>Seligman asks what makes life go well, not only what makes it go wrong. PERMA follows.</p></div>
+      <div><span class="hist-year">2015→</span><h4>Open science reform</h4><p>Replication crisis drives preregistration, powered samples and shared data. Self-correction, public.</p></div>
+    </div>
   </div>
 </section>
 
@@ -284,6 +325,12 @@
 
     <div class="ocean-traits" id="oceanTraits"></div>
 
+    <div class="maturity-card ocean-card">
+      <h3>📈 Traits across the lifespan — the maturity principle</h3>
+      <p class="tiny" style="color:#bdb4e2;margin:-8px 0 14px">Schematic averages from longitudinal meta-analyses: Conscientiousness and Agreeableness climb into middle age, Neuroticism eases down, Extraversion stays broadly stable. Individuals vary hugely around every curve.</p>
+      <div id="maturityChart"></div>
+    </div>
+
     <div class="note-card">
       <h4>⚠️ Honest limits</h4>
       <p>Real Big Five inventories (like the NEO or BFI-2) use validated items with reversed questions and norms. This lab teaches you the model by letting you <em>play</em> with it. Your profile here is a sketch for reflection — not a diagnosis, not a hiring tool, not a destiny. Traits describe tendencies across situations; you remain the author of your choices.</p>
@@ -306,11 +353,12 @@
 <section id="concepts" class="section alt reveal">
   <div class="wrap">
     <p class="eyebrow dark">🔍 Concept atlas · Deep dives</p>
-    <h2 class="section-title">36 psychological concepts, in detail</h2>
-    <p class="section-sub">Beyond the lessons: the landmark ideas with their inventors, mechanisms, real examples and why they still matter. Filter by domain, search by name, open a deep dive — and jump straight into the linked lesson.</p>
+    <h2 class="section-title">90 psychological concepts, in detail</h2>
+    <p class="section-sub">Psychology is an ocean — this atlas now holds 90 landmark ideas with their inventors, mechanisms, real examples and why they still matter. Filter by domain, search by name, roll for a random deep dive — and jump straight into the linked lesson.</p>
     <div class="path-tools">
       <p class="section-sub" id="conceptCount" role="status"></p>
       <input id="conceptSearch" type="search" placeholder="🔎 Search concepts… (try “helplessness” or “Vygotsky”)" aria-label="Search concepts">
+      <button type="button" class="btn btn-small" id="conceptRandom">🎲 Random deep dive</button>
     </div>
     <div class="chips" id="conceptChips" aria-label="Filter concepts by domain"></div>
     <div class="concept-grid" id="conceptGrid"></div>
@@ -368,7 +416,7 @@
   <div class="wrap footer-grid">
     <div><a class="brand" href="#top"><span class="brand-mark">Ψ</span> Psyche<span>Lab</span></a><p>Psychology from zero to hero — brain, biases, personality &amp; beyond.</p></div>
     <nav aria-label="Footer">
-      <a href="#gestalt">Gestalt playground</a><a href="#thinking">Thinking visuals</a><a href="#path">Learning path</a><a href="#brain">Brain explorer</a><a href="#ocean">Five Factor Lab</a><a href="#biases">Biases</a><a href="#concepts">Concept atlas</a><a href="#experiments">Experiments</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
+      <a href="#gestalt">Gestalt playground</a><a href="#thinking">Thinking visuals</a><a href="#lenses">Seven lenses</a><a href="#path">Learning path</a><a href="#brain">Brain explorer</a><a href="#ocean">Five Factor Lab</a><a href="#biases">Biases</a><a href="#concepts">Concept atlas</a><a href="#experiments">Experiments</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
     </nav>
     <p class="tiny">🌐 Live on GitHub Pages: <a href="https://science-wizard.github.io/Psychology/">science-wizard.github.io/Psychology</a><br>Source: <a href="https://github.com/Science-wizard/Psychology">github.com/Science-wizard/Psychology</a> · Built as a static site in <code>docs/</code> (main branch, /docs). Progress saves locally in your browser.</p>
   </div>

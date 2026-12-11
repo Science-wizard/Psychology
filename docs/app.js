@@ -6,7 +6,7 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
 /* ---------- marquee ---------- */
-const words = ["◎ Gestalt laws","⬤ Proximity · Similarity · Closure","🧠 Brain & body","🔦 Attention spotlight","🐢 System 1 vs 2","🪤 Cognitive biases","🎭 Five Factor Model","🔍 36 deep concepts","👥 Social psychology","🌱 Development","🏆 Mental health","🔬 Experiments"];
+const words = ["◎ Gestalt laws","⬤ Proximity · Similarity · Closure","🧠 Brain & body","🔦 Attention spotlight","🐢 System 1 vs 2","🪤 Cognitive biases","🎭 Five Factor Model","🔍 90 deep concepts","👥 Social psychology","🌱 Development","🏆 Mental health","🔬 Experiments"];
 $("#marquee").innerHTML = (words.concat(words)).map(w=>`<span>${w}</span><span>✦</span>`).join("");
 
 /* ---------- neural canvas ---------- */
@@ -180,6 +180,10 @@ function renderRadar(){
   const sorted=[...OCEAN].sort((a,b)=>oceanState[b.key]-oceanState[a.key]);
   const top=sorted[0], low=sorted[sorted.length-1];
   $("#oceanSummary").innerHTML = `Strongest signal: <b>${top.icon} ${top.name} (${oceanState[top.key]})</b> · Softest: <b>${low.name} (${oceanState[low.key]})</b>.<br>Read the five cards below — your pattern is the combination, not any single score.`;
+  updateOceanSpecs();
+}
+function updateOceanSpecs(){
+  $$("[data-specmark]").forEach(m=>{ m.style.left = oceanState[m.dataset.specmark]+"%"; const v=document.querySelector(`[data-specval="${m.dataset.specmark}"]`); if(v) v.textContent=oceanState[m.dataset.specmark]; });
 }
 function renderSliders(){
   $("#sliders").innerHTML = OCEAN.map(t=>`
@@ -198,9 +202,10 @@ function renderOceanTraits(){
       <div class="letter" style="color:${t.color}">${t.key}</div>
       <h4>${t.icon} ${esc(t.name)}</h4>
       <p class="tag">${esc(t.tagline)}</p>
+      <div class="trait-spec"><span>LOW</span><div class="spec-track" style="background:linear-gradient(90deg,#e8e4f5,${t.color})"><i data-specmark="${t.key}" style="left:${oceanState[t.key]}%"></i></div><span>HIGH · <span data-specval="${t.key}">${oceanState[t.key]}</span></span></div>
       <h5 style="color:${t.color}">When high</h5><ul>${t.high.map(x=>`<li>${x}</li>`).join("")}</ul>
       <h5 style="color:${t.color}">When low</h5><ul>${t.low.map(x=>`<li>${x}</li>`).join("")}</ul>
-      <h5>Facets (NEO-PI-R)</h5><p class="facets">${esc(t.facets)}</p>
+      <h5>Facets (NEO-PI-R)</h5><div class="facet-chips">${t.facets.split("·").map(f=>`<span class="facet-chip">${esc(f.trim())}</span>`).join("")}</div>
       <h5>What it predicts</h5><p class="predicts">${esc(t.predicts)}</p>
     </article>`).join("");
 }
@@ -476,7 +481,7 @@ let conceptCat="All", conceptQuery="";
 function renderConcepts(){
   const grid=$("#conceptGrid"); if(!grid||typeof CONCEPTS==="undefined") return;
   const domains=["All",...new Set(CONCEPTS.map(c=>c.domain))];
-  $("#conceptChips").innerHTML=domains.map(d=>`<button type="button" class="chip ${d===conceptCat?"active":""}" data-cdomain="${esc(d)}">${esc(d)}</button>`).join("");
+  $("#conceptChips").innerHTML=domains.map(d=>{const n=d==="All"?CONCEPTS.length:CONCEPTS.filter(c=>c.domain===d).length;return `<button type="button" class="chip ${d===conceptCat?"active":""}" data-cdomain="${esc(d)}">${esc(d)} · ${n}</button>`;}).join("");
   $$("#conceptChips .chip").forEach(ch=>ch.addEventListener("click",()=>{conceptCat=ch.dataset.cdomain;renderConcepts();}));
   const q=conceptQuery.trim().toLowerCase();
   const list=CONCEPTS.filter(c=>(conceptCat==="All"||c.domain===conceptCat)&&(!q||(c.name+" "+c.tag+" "+c.deep+" "+c.domain).toLowerCase().includes(q)));
@@ -519,6 +524,144 @@ function initReveal(){
   els.forEach(e=>io.observe(e));
 }
 
+/* ---------- seven lenses explorer ---------- */
+const PERSP=[
+ {id:"bio",icon:"🧬",name:"Biological",color:"#e94f37",soft:"#fdecea",
+  view:"Your dopamine reward circuits fire on every notification badge — checking is neurochemistry built by experience, amplified by sleep, stress and genes.",
+  see:"Why craving feels physical, why tired brains check more, and why medication or sleep can change behaviour before insight does.",
+  blind:"Meaning, culture and choice. A circuit diagram can't tell you what the message says — or why you care who sent it.",
+  keys:["genes","brain circuits","hormones","evolution"]},
+ {id:"cog",icon:"🧮",name:"Cognitive",color:"#2b50aa",soft:"#e3ecff",
+  view:"Attention is captured by novel badges, working memory holds the unread count like an open loop, and variable rewards keep the mental slot machine spinning.",
+  see:"The information-processing machinery: attention, memory, expectations — and how to redesign cues so the system works for you.",
+  blind:"The body underneath and the society around. Models of processing can forget that processors get tired, hungry and lonely.",
+  keys:["attention","memory","schemas","problem-solving"]},
+ {id:"beh",icon:"🎓",name:"Behavioural",color:"#b97d05",soft:"#fff3d6",
+  view:"Checking is operant behaviour on a variable-ratio schedule: likes arrive unpredictably, so checking never extinguishes. The badge is a reinforcer dispenser.",
+  see:"Exactly which consequences maintain the habit — and how to change the schedule, the cues and the payoff.",
+  blind:"Everything unobservable: intentions, meanings, feelings. It explains the loop brilliantly and the longing not at all.",
+  keys:["reinforcement","schedules","conditioning","habits"]},
+ {id:"hum",icon:"🌱",name:"Humanistic",color:"#0e9a7b",soft:"#dcf5ec",
+  view:"You check because you need connection, competence and autonomy — core nutrients. The phone is a (poor) delivery system for real growth needs.",
+  see:"The person as agent seeking fulfilment, not a rat in a box: choice, authenticity and self-actualisation as motives.",
+  blind:"Mechanisms and evidence. Growth language inspires, but rarely specifies circuits, schedules or testable predictions.",
+  keys:["free will","growth","self-concept","actualisation"]},
+ {id:"psy",icon:"🛋️",name:"Psychoanalytic",color:"#8a5fc0",soft:"#f0e9ff",
+  view:"Checking soothes an unconscious anxiety — fear of exclusion, of missing the judgement that matters. The badge promises relief from a conflict you didn't choose.",
+  see:"That motives can be hidden from their owner, and that symptoms may be compromises between competing wishes.",
+  blind:"Testability. Its specific claims (dream codes, psychosexual stages) failed empirical trials — history, not current evidence.",
+  keys:["unconscious","conflict","defence","early experience"]},
+ {id:"evo",icon:"🦒",name:"Evolutionary",color:"#d97b16",soft:"#ffefdd",
+  view:"For ancestors, monitoring allies and rivals was survival. Your social brain treats every badge as reputation data — ancient vigilance in a modern slot.",
+  see:"Why social information feels urgent across all humans, and why mismatch (ancient circuitry, engineered feeds) produces modern compulsion.",
+  blind:"Just-so risk: any behaviour can be story-fitted after the fact. Adaptation claims need comparative and experimental evidence.",
+  keys:["adaptation","mismatch","status","survival"]},
+ {id:"soc",icon:"👥",name:"Sociocultural",color:"#d84f8a",soft:"#ffe9f2",
+  view:"Everyone is on their phone at the table — norms, identity and belonging do the checking for you. Refusing the feed means refusing the group.",
+  see:"Culture and context as causes: platform design, peer norms and economic attention markets shaping individual behaviour.",
+  blind:"Individual variation. Two people in the same feedscape check at wildly different rates — biography and disposition still matter.",
+  keys:["norms","culture","identity","media"]}
+];
+let perspActive="cog";
+function renderPersp(){
+  const btns=$("#perspBtns"), panel=$("#perspPanel"); if(!btns||!panel) return;
+  btns.innerHTML=PERSP.map(p=>`<button type="button" class="persp-btn ${p.id===perspActive?"active":""}" style="--pc:${p.color}" data-persp="${p.id}">${p.icon} ${p.name}</button>`).join("");
+  const p=PERSP.find(x=>x.id===perspActive);
+  panel.style.setProperty("--pc",p.color);
+  panel.innerHTML=`
+    <div class="persp-icon" style="background:${p.soft}">${p.icon}</div>
+    <div>
+      <p class="g-kicker" style="--accent:${p.color};color:${p.color};margin:0">Perspective · ${p.name}</p>
+      <h3>40 checks a day, through ${p.name.toLowerCase()} eyes</h3>
+      <p class="p-ask">${p.view}</p>
+      <div class="persp-cols">
+        <div class="see"><b>👁️ What it reveals</b><p>${p.see}</p></div>
+        <div class="blind"><b>🙈 What it can miss</b><p>${p.blind}</p></div>
+      </div>
+      <div class="facet-chips" style="margin-top:14px">${p.keys.map(k=>`<span class="facet-chip">${k}</span>`).join("")}</div>
+    </div>`;
+  btns.querySelectorAll("[data-persp]").forEach(b=>b.addEventListener("click",()=>{perspActive=b.dataset.persp;renderPersp();}));
+}
+
+/* ---------- emotion wheel ---------- */
+const EMOTIONS=[
+ {name:"Joy",mild:"Serenity",icon:"😄",color:"#f2b705",job:"Signal: things are going well — connect, share, keep doing this.",body:"Relaxed posture, smiling face, energy to approach and celebrate. Broadens attention and builds resources (Fredrickson's broaden-and-build).",move:"Broaden it: share the moment, note what worked. Savouring slows hedonic adaptation."},
+ {name:"Trust",mild:"Acceptance",icon:"🤝",color:"#2fbf9a",job:"Signal: this person/situation is safe — cooperate, bond, rely.",body:"Open body language, lowered vigilance, willingness to depend. Oxytocin and familiar faces amplify it.",move:"Name the evidence of safety. Trust grows from kept small promises — bank them deliberately."},
+ {name:"Fear",mild:"Apprehension",icon:"😨",color:"#5b4bc4",job:"Signal: threat possible — protect, escape, prepare.",body:"Amygdala alarm: racing heart, scanning, freezing or fleeing. Fast, narrow, and sometimes smarter than slow thought.",move:"Check the actual threat rate. If imagined, graded exposure updates the alarm better than avoidance ever will."},
+ {name:"Surprise",mild:"Distraction",icon:"😲",color:"#3e9bd6",job:"Signal: prediction violated — stop and re-orient. The orienting reflex buys a second of learning.",body:"Brief freeze, widened eyes, attention snapping to the unexpected. Gateway emotion that hands off to joy, fear or sadness.",move:"Ask: surprise at what — and what does it teach? Curiosity converts startle into information."},
+ {name:"Sadness",mild:"Pensiveness",icon:"😢",color:"#8a84a3",job:"Signal: loss — withdraw, reflect, recruit support, re-plan.",body:"Low energy, tears (a social signal for help), inward attention. Slows you down to process and re-attach.",move:"Act small and scheduled (behavioural activation). Connection and daylight beat waiting to feel better first."},
+ {name:"Disgust",mild:"Boredom",icon:"🤢",color:"#7a9e43",job:"Signal: contamination or moral violation — reject, expel, keep distance.",body:"Nausea, nose-wrinkling, withdrawal. Originally a poison-avoidance system, writ large in taste aversion learning.",move:"Separate literal contamination (respect it) from metaphorical disgust (examine it). Reappraisal shrinks the second kind."},
+ {name:"Anger",mild:"Annoyance",icon:"😠",color:"#e94f37",job:"Signal: a boundary or fairness norm was violated — protest, negotiate, restore.",body:"Heat, clenched jaw, approach energy. Anger mobilises assertion; unregulated, it narrows cognition to blame.",move:"Label it, breathe out the physiology, then translate: what need or rule, stated plainly? Assertive beats aggressive."},
+ {name:"Anticipation",mild:"Interest",icon:"🤔",color:"#f08a24",job:"Signal: something is coming — prepare, plan, attend.",body:"Forwardleaning attention, scanning and simulating futures. Dopamine-linked wanting energy at its most useful.",move:"Convert anticipation into a plan with a first step. Curiosity scheduled becomes progress; unscheduled, it becomes doomscrolling."}
+];
+let emoActive=0;
+function polar(cx,cy,r,deg){const a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+function wedgePath(cx,cy,r1,r2,a1,a2){
+  const [x1,y1]=polar(cx,cy,r2,a1),[x2,y2]=polar(cx,cy,r2,a2),[x3,y3]=polar(cx,cy,r1,a2),[x4,y4]=polar(cx,cy,r1,a1);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${r2} ${r2} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L${x3.toFixed(1)} ${y3.toFixed(1)} A${r1} ${r1} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+}
+function renderEmotionWheel(){
+  const wrap=$("#emotionWheel"), detail=$("#emoDetail"); if(!wrap||!detail) return;
+  const C=180;
+  let svg=`<svg viewBox="0 0 360 360" role="img" aria-label="Plutchik emotion wheel: eight primary emotions in outer and inner intensity rings">`;
+  EMOTIONS.forEach((e,i)=>{
+    const a1=-90+i*45, a2=a1+45, mid=a1+22.5;
+    svg+=`<path class="wedge ${i===emoActive?"active":""}" data-emo="${i}" d="${wedgePath(C,C,118,170,a1,a2)}" fill="${e.color}" stroke="#191423" stroke-width="1.5"><title>${e.name}</title></path>`;
+    svg+=`<path class="wedge ${i===emoActive?"active":""}" data-emo="${i}" d="${wedgePath(C,C,64,112,a1,a2)}" fill="${e.color}" opacity=".55" stroke="#191423" stroke-width="1.5"><title>${e.mild} (mild ${e.name})</title></path>`;
+    const [ox,oy]=polar(C,C,144,mid),[ix,iy]=polar(C,C,88,mid);
+    let trot=mid+90; if(trot>90&&trot<270) trot-=180; if(trot>180) trot-=360;
+    svg+=`<text class="wheel-lab" x="${ox.toFixed(0)}" y="${oy.toFixed(0)}" transform="rotate(${trot} ${ox.toFixed(0)} ${oy.toFixed(0)})" text-anchor="middle" dominant-baseline="middle" font-size="11.5" fill="#191423">${e.name.toUpperCase()}</text>`;
+    svg+=`<text class="wheel-lab" x="${ix.toFixed(0)}" y="${iy.toFixed(0)}" transform="rotate(${trot} ${ix.toFixed(0)} ${iy.toFixed(0)})" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="#191423">${e.mild}</text>`;
+  });
+  svg+=`<circle cx="${C}" cy="${C}" r="58" fill="#fffdf7" stroke="#191423" stroke-width="2.5"/><text x="${C}" y="${C-6}" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="17" fill="#191423">FEELINGS</text><text x="${C}" y="${C+16}" text-anchor="middle" font-size="11" font-weight="700" fill="#6f6a86">with jobs</text></svg>`;
+  wrap.innerHTML=svg;
+  const e=EMOTIONS[emoActive], prev=EMOTIONS[(emoActive+7)%8], next=EMOTIONS[(emoActive+1)%8];
+  detail.innerHTML=`
+    <h4>${e.icon} ${e.name} <span style="color:var(--muted);font-size:1rem">· mild: ${e.mild}</span></h4>
+    <p class="emo-job">${e.job}</p>
+    <p><b>Body signal:</b> ${e.body}</p>
+    <p><b>Regulation move:</b> ${e.move}</p>
+    <p style="margin-bottom:2px"><b>Blends with neighbours:</b></p>
+    <span class="emo-blend">${prev.name} + ${e.name}</span><span class="emo-blend">${e.name} + ${next.name}</span>
+    <p class="tiny" style="margin-top:12px">Opposite across the wheel: <b>${EMOTIONS[(emoActive+4)%8].name}</b> — joy↔sadness, trust↔disgust, fear↔anger, surprise↔anticipation (Plutchik's opposites).</p>`;
+  wrap.querySelectorAll("[data-emo]").forEach(w=>w.addEventListener("click",()=>{emoActive=+w.dataset.emo;renderEmotionWheel();}));
+}
+
+/* ---------- OCEAN maturity chart ---------- */
+function renderMaturity(){
+  const el=$("#maturityChart"); if(!el) return;
+  const W=680,H=252,pL=46,pR=18,pT=16,pB=30;
+  const X=a=>pL+(a-10)/70*(W-pL-pR), Y=v=>H-pB-(v/100)*(H-pT-pB);
+  const series=[
+    {name:"Conscientiousness",color:"#0e9a7b",pts:[[10,34],[20,47],[30,60],[40,68],[50,72],[65,74],[80,70]]},
+    {name:"Agreeableness",color:"#e94f37",pts:[[10,40],[20,48],[30,55],[40,60],[50,64],[65,68],[80,66]]},
+    {name:"Neuroticism",color:"#3e9bd6",pts:[[10,68],[20,60],[30,52],[40,46],[50,42],[65,40],[80,38]]},
+    {name:"Extraversion",color:"#f2b705",pts:[[10,62],[20,66],[30,60],[40,58],[50,57],[65,56],[80,54]]}
+  ];
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic chart of trait averages across the lifespan">`;
+  [0,25,50,75,100].forEach(v=>{ s+=`<line x1="${pL}" y1="${Y(v)}" x2="${W-pR}" y2="${Y(v)}" stroke="rgba(255,255,255,.16)" stroke-width="1"/><text x="${pL-8}" y="${Y(v)+4}" text-anchor="end" fill="#bdb4e2" font-size="11" font-weight="700">${v}</text>`; });
+  [10,20,30,40,50,60,70,80].forEach(a=>{ s+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle" fill="#bdb4e2" font-size="11" font-weight="700">${a}</text>`; });
+  series.forEach(sr=>{
+    const d=sr.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(" ");
+    s+=`<path d="${d}" fill="none" stroke="${sr.color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const last=sr.pts[sr.pts.length-1];
+    s+=`<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="4.5" fill="${sr.color}" stroke="#191423" stroke-width="1.5"/>`;
+  });
+  s+=`</svg><div class="mlegend">${series.map(sr=>`<span><i style="background:${sr.color}"></i>${sr.name}</span>`).join("")}<span>age →</span></div>`;
+  el.innerHTML=s;
+}
+
+/* ---------- random concept ---------- */
+const cr=$("#conceptRandom");
+if(cr) cr.addEventListener("click",()=>{
+  if(typeof CONCEPTS==="undefined") return;
+  const idx=Math.floor(Math.random()*CONCEPTS.length);
+  conceptCat="All"; conceptQuery=""; const si=$("#conceptSearch"); if(si) si.value="";
+  renderConcepts();
+  const cards=$$(".concept-card"); const card=cards[idx];
+  if(card){ card.classList.add("open"); const b=card.querySelector("[data-cdeep]"); if(b) b.textContent="Close ↑"; card.scrollIntoView({behavior:"smooth",block:"center"}); }
+});
+
 /* ---------- init ---------- */
 refreshProgress();
 renderModules();
@@ -530,6 +673,9 @@ renderGlossary();
 renderGestalt();
 renderMem(0);
 renderConcepts();
+renderPersp();
+renderEmotionWheel();
+renderMaturity();
 initReveal();
 openLesson("1-1",false);
 })();
