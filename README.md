@@ -2,19 +2,22 @@
 
 **🌐 Live site: https://science-wizard.github.io/Psychology/**
 
-**PsycheLab: a free, beginner-first psychology course as a single static site** — 10 modules from foundations to mental health, the Five Factor (OCEAN) personality lab, 24 cognitive biases, a brain explorer, famous experiments, a bias quiz and a glossary.
+**PsycheLab: a free, beginner-first psychology course as a single static site** — a Gestalt/Bauhaus redesign with a live Gestalt playground, visuals of how thinking works, 10 modules from foundations to mental health, 36 deep-dive concepts, the Five Factor (OCEAN) personality lab, 24 cognitive biases, a brain explorer, famous experiments, a bias quiz and a glossary.
 
 Site lives in `docs/` and is ready for GitHub Pages: **Settings → Pages → Deploy from branch → `main` / `/docs`**. No build step, no dependencies, no CI.
 
 ## What's inside
 
+- **⬤ Gestalt Playground** — all 8 Gestalt laws (proximity, similarity, closure/Kanizsa, continuity, figure–ground/Rubin's vase, symmetry & Prägnanz, common fate, connectedness) as flippable live demos, with the 1912→Perls history and why the laws run perception, design and therapy.
+- **👁️ Visuals of Thinking** — an attention-spotlight demo (inattentional blindness you can feel), an animated memory pipeline (senses → attention → working memory → long-term → recall), and a System 1 / System 2 bat-and-ball interactive.
+- **🔍 Concept Atlas** — 36 landmark concepts in detail (Wundt, Freud's id/ego/superego, phi phenomenon, insight, field theory, neuroplasticity, split-brain, reinforcement schedules, learned helplessness, self-efficacy, Baddeley's working memory, dual-process theory, locus of control, cognitive dissonance, attachment, Vygotsky's ZPD, ACT and more), each with mechanism, example, why-it-matters and a link into its lesson. Filterable and searchable.
 - **10 modules, 40 lessons** — Foundations → Brain & Body → Perception → Learning → Memory & Thinking → **Cognitive Biases** → **Personality & the Five Factor Model (OCEAN)** → Social Psychology → Development, Motivation & Emotion → Mental Health & Applied Psychology. Every lesson: plain-English explainer, real-life example, a 2-minute “Try it”, myth-vs-fact, and key terms. Progress saves in the browser.
 - **🎭 Five Factor Lab** — OCEAN sliders + live radar chart, high/low trait cards, facets, and what each trait actually predicts. (A learning sketch, honestly labelled — not a clinical test.)
 - **🧠 Brain Explorer** — clickable stylised brain: frontal, parietal, temporal, occipital, cerebellum, amygdala, hippocampus.
 - **🪤 24 Cognitive Biases** — filterable cards with examples and antidotes, plus a “Spot the Bias” quiz with instant explanations.
 - **🔬 Famous Experiments** — Pavlov to the gorilla study, each with its modern critique and ethics lens.
 - **📚 Glossary** — searchable vocabulary for the whole course.
-- Animated neural-network hero canvas, thought bubbles, and a brain-forward dark aesthetic with Fraunces + Space Grotesk typography.
+- Animated Gestalt mind-field hero canvas (dots group and link around your cursor), rotating thought bubbles, dotted proximity fields, and a Bauhaus poster aesthetic — ink borders, hard shadows, paper cream, vermillion/cobalt/mustard — with Fraunces + Space Grotesk typography.
 
 ## Run locally
 

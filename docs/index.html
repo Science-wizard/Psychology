@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PsycheLab — Psychology from Zero to Hero</title>
-<meta name="description" content="Learn psychology from absolute zero to hero: brain, learning, memory, cognitive biases, the Five Factor Model of personality, social psychology, development and mental health — with interactive labs.">
-<meta name="theme-color" content="#12101f">
+<title>PsycheLab — Psychology from Zero to Hero | Gestalt, Mind & Concepts</title>
+<meta name="description" content="Learn psychology from zero to hero through Gestalt principles: live demos of proximity, closure, figure-ground and common fate, visuals of how thinking works, 36 deep-dive concepts, the Five Factor (OCEAN) lab, 24 cognitive biases, brain explorer and more.">
+<meta name="theme-color" content="#191423">
 <link rel="canonical" href="https://science-wizard.github.io/Psychology/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PsycheLab">
@@ -14,22 +14,26 @@
 <meta property="og:url" content="https://science-wizard.github.io/Psychology/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="PsycheLab — Psychology from Zero to Hero">
-<meta name="twitter:description" content="Learn psychology from absolute zero to hero with interactive labs: Five Factor personality radar, brain explorer, 24 cognitive biases and more.">
+<meta name="twitter:description" content="Learn psychology from absolute zero to hero with interactive labs: Gestalt laws you can flip, thinking visuals, 36 deep concepts, Five Factor radar, brain explorer, 24 cognitive biases and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 <link rel="stylesheet" href="style.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
 <header class="topbar">
   <a class="brand" href="#top"><span class="brand-mark">Ψ</span> Psyche<span>Lab</span></a>
   <nav class="topnav" aria-label="Main">
-    <a href="#path">Learning path</a>
-    <a href="#brain">Brain explorer</a>
-    <a href="#ocean">Five Factor Lab</a>
-    <a href="#biases">Cognitive biases</a>
+    <a href="#gestalt">Gestalt</a>
+    <a href="#thinking">Thinking</a>
+    <a href="#path">Path</a>
+    <a href="#brain">Brain</a>
+    <a href="#ocean">OCEAN Lab</a>
+    <a href="#biases">Biases</a>
+    <a href="#concepts">Concepts</a>
     <a href="#experiments">Experiments</a>
     <a href="#quiz">Quiz</a>
     <a href="#glossary">Glossary</a>
@@ -43,33 +47,67 @@
   <div class="hero-glow glow-a"></div><div class="hero-glow glow-b"></div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">✦ Zero → Hero · No prerequisites · Just curiosity</p>
-      <h1>Understand<br><em>the mind</em><br>you live in.</h1>
-      <p class="hero-sub">Psychology from absolute zero to hero — the brain, learning, memory, <strong>cognitive biases</strong>, the <strong>Five Factor Model of personality</strong>, social influence, development and mental health. Ten modules. Forty lessons. Interactive labs. One very interesting head.</p>
+      <p class="eyebrow">⬤ ⬤ ⬤ Gestalt · Zero → Hero · The whole is more than its parts</p>
+      <h1>The whole is <em>greater</em> than its parts —<br>and so is your mind.</h1>
+      <ol class="hero-mantra" aria-label="How the mind organises experience">
+        <li><b>Group</b><span>dots become clusters</span></li>
+        <li><b>Connect</b><span>points become patterns</span></li>
+        <li><b>Complete</b><span>gaps become objects</span></li>
+        <li><b>Interpret</b><span>signals become meaning</span></li>
+      </ol>
+      <p class="hero-sub">Move your cursor through the field of dots — they gather, link and light up, exactly like thoughts grouping into ideas. Then flip the <strong>Gestalt laws live</strong>, watch attention switch on and off, and go deep on <strong>36 psychological concepts</strong> across 10 modules, 40 lessons and interactive labs.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#lesson">▶ Start Module 01</a>
+        <a class="btn btn-primary" href="#gestalt">◎ Play with Gestalt laws</a>
+        <a class="btn btn-ghost" href="#lesson">▶ Start Module 01</a>
         <a class="btn btn-ghost" href="#ocean">🎭 Five Factor Lab</a>
-        <a class="btn btn-ghost" href="#biases">🪤 Spot the biases</a>
       </div>
       <div class="hero-stats">
         <div><strong>10</strong><span>modules</span></div>
         <div><strong>40</strong><span>lessons</span></div>
+        <div><strong>8</strong><span>Gestalt laws, live</span></div>
+        <div><strong>36</strong><span>concepts in depth</span></div>
         <div><strong>24</strong><span>biases decoded</span></div>
-        <div><strong>OCEAN</strong><span>personality lab</span></div>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="brain-wrap">
-        <svg viewBox="0 0 420 340" class="brain-svg">
-          <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cf6"/><stop offset="1" stop-color="#f2718c"/></linearGradient></defs>
-          <path d="M210 38c-22-24-66-26-92-4C84 58 66 84 74 112 44 134 36 178 56 208c-8 36 18 68 54 74 22 24 64 28 92 10 28 16 68 12 88-12 34-6 56-36 48-68 20-30 12-72-16-92 6-28-10-58-38-68-24-24-52-30-74-14z" fill="url(#bg1)" opacity=".92"/>
-          <path d="M120 110c30-18 66-6 84 22M96 176c34 10 68-2 88-30M250 84c26 14 38 42 30 70M236 196c-24 16-56 14-80-4M178 122c-16 26-14 58 4 84" stroke="#0f0e1a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".28"/>
-          <circle cx="150" cy="140" r="7" fill="#fff"/><circle cx="228" cy="112" r="6" fill="#fff"/><circle cx="262" cy="196" r="7" fill="#fff"/><circle cx="150" cy="228" r="6" fill="#fff"/>
+      <div class="brain-wrap mind-wrap">
+        <svg viewBox="0 0 460 400" class="brain-svg mind-svg" role="img" aria-label="Stylised mind field: grouped dots, flowing thought curves, connected ideas and an illusory triangle">
+          <defs>
+            <clipPath id="mindClip"><circle cx="230" cy="205" r="148"/></clipPath>
+            <pattern id="mindDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3.2" fill="#8f89b8"/></pattern>
+          </defs>
+          <circle cx="230" cy="205" r="172" fill="none" stroke="#f2b705" stroke-width="3" stroke-dasharray="4 14" class="ring-spin"/>
+          <circle cx="230" cy="205" r="148" fill="#211a38" stroke="#faf4e9" stroke-width="3"/>
+          <g clip-path="url(#mindClip)">
+            <rect x="82" y="60" width="150" height="290" fill="url(#mindDots)" opacity=".55"/>
+            <rect x="196" y="60" width="10" height="290" fill="#211a38"/>
+            <path d="M92 300 C170 250 220 290 285 225 C325 185 335 150 390 128" fill="none" stroke="#e94f37" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16" class="flow-path"/>
+            <path d="M92 330 C190 285 250 315 330 250 C360 225 375 200 398 185" fill="none" stroke="#2fbf9a" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16" class="flow-path slow"/>
+            <path d="M110 120 C180 170 250 130 320 190 C350 215 365 240 395 245" fill="none" stroke="#f2b705" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16" class="flow-path slower"/>
+            <g stroke="#faf4e9" stroke-width="2.5" opacity=".9">
+              <line x1="310" y1="95" x2="345" y2="110"/><line x1="345" y1="110" x2="340" y2="150"/><line x1="310" y1="95" x2="330" y2="140"/>
+            </g>
+            <g fill="#faf4e9"><circle cx="310" cy="95" r="6"/><circle cx="345" cy="110" r="6"/><circle cx="340" cy="150" r="6"/><circle cx="330" cy="140" r="5"/></g>
+            <g fill="#faf4e9">
+              <path d="M250 222 L264 241 A23 23 0 1 0 236 241 Z"/>
+              <path d="M213 274 L236 278 A23 23 0 1 1 224 254 Z"/>
+              <path d="M287 274 L264 278 A23 23 0 1 0 276 254 Z"/>
+            </g>
+            <circle cx="250" cy="205" r="7" fill="#f2b705" class="pulse-dot"/>
+            <circle cx="150" cy="150" r="6" fill="#e94f37" class="pulse-dot d2"/>
+            <circle cx="330" cy="245" r="6" fill="#2fbf9a" class="pulse-dot d3"/>
+            <g>
+              <circle cx="120" cy="205" r="8" fill="#2fbf9a"/><rect x="150" y="197" width="16" height="16" rx="3" fill="#2fbf9a"/>
+              <circle cx="195" cy="205" r="8" fill="#2fbf9a"/><rect x="225" y="197" width="16" height="16" rx="3" fill="#2fbf9a"/>
+              <circle cx="270" cy="205" r="8" fill="#2fbf9a"/><rect x="300" y="197" width="16" height="16" rx="3" fill="#2fbf9a"/>
+            </g>
+          </g>
+          <text x="230" y="382" text-anchor="middle" fill="#a79fd0" font-size="13" font-family="Space Grotesk">proximity · continuity · closure · connectedness</text>
         </svg>
         <span class="bubble b1">💭 “Why do I do that?”</span>
-        <span class="bubble b2">🧠 86 billion neurons</span>
-        <span class="bubble b3">🎭 O · C · E · A · N</span>
-        <span class="bubble b4">🪤 24 biases</span>
+        <span class="bubble b2">◉ The whole &gt; the parts</span>
+        <span class="bubble b3">⚡ System 1 vs System 2</span>
+        <span class="bubble b4">🧠 86 billion neurons</span>
       </div>
     </div>
   </div>
@@ -83,6 +121,95 @@
     <div><span>02</span><h3>Try it</h3><p>Every lesson ends with a 2-minute exercise you can do today.</p></div>
     <div><span>03</span><h3>Explore labs</h3><p>Brain explorer, Five Factor radar lab, bias detective quiz.</p></div>
     <div><span>04</span><h3>Track progress</h3><p>Mark lessons complete — your journey saves in this browser.</p></div>
+  </div>
+</section>
+
+<!-- GESTALT PLAYGROUND -->
+<section id="gestalt" class="section gestalt-section reveal">
+  <div class="wrap">
+    <p class="eyebrow dark">⬤⬤⬤ Gestalt psychology · Frankfurt, 1912 → today</p>
+    <h2 class="section-title">The Gestalt playground — laws you can flip</h2>
+    <p class="section-sub">Max Wertheimer flashed two still lights and people saw one <em>moving</em> light. The motion was nowhere in the stimulus — your brain <strong>organises</strong> sensation into wholes. That is Gestalt psychology: proximity, similarity, closure, continuity and the rest are not art-school tips, they are the operating system of perception. Flip every demo below and watch your own mind do the grouping.</p>
+
+    <div class="gestalt-history" aria-label="Gestalt history timeline">
+      <div><span>1912</span><h3>Wertheimer &amp; phi</h3><p>Frankfurt lab: apparent motion proves perception is active construction, not a camera copy.</p></div>
+      <div><span>1913–17</span><h3>Köhler's insight</h3><p>Sultan the chimp stacks boxes to reach bananas — learning by restructuring the whole field.</p></div>
+      <div><span>1920s</span><h3>Koffka &amp; Lewin</h3><p>Principles of Psychological Gestalt systematises the laws; Lewin's field theory takes Gestalt into social life: B = f(P, E).</p></div>
+      <div><span>1940s→</span><h3>Perls &amp; Gestalt therapy</h3><p>Figure–ground awareness becomes therapy: what stands out (figure) against your life (ground) is what needs completing.</p></div>
+    </div>
+
+    <div class="gestalt-grid" id="gestaltGrid"></div>
+
+    <div class="principle-note">
+      <div><h3>◎ Prägnanz — the master law</h3><p>All the laws serve one tendency: organise experience into the <strong>simplest stable form</strong> available. Symmetry, closure and continuity are your brain preferring good, clean shapes under ambiguity. Designers exploit Prägnanz (logos, interfaces); therapists exploit figure–ground; magicians exploit everything at once.</p></div>
+      <div><h3>🧠 Why it matters everywhere</h3><p>Charts group by proximity. Faces pop from crowds by similarity. A half-hidden friend is still “there” by closure. Your calendar groups events by connectedness. Once you see the laws, you cannot unsee them — interfaces, rooms, friendships and arguments all run on grouping.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THINKING VISUALS -->
+<section id="thinking" class="section thinking-section reveal">
+  <div class="wrap">
+    <p class="eyebrow dark">👁️ Visuals of human thinking</p>
+    <h2 class="section-title">Inside a thinking mind</h2>
+    <p class="section-sub">Thinking is not a glow in a diagram — it is a spotlight, a pipeline and two competing speeds. Three live pictures of cognition, each one touchable.</p>
+
+    <div class="thinking-grid">
+      <article class="think-card spotlight-card">
+        <p class="think-kicker" style="color:#e94f37">● Attention — the spotlight</p>
+        <h3>What the beam misses, you never knew</h3>
+        <p class="think-task">Move across the field. Only what’s inside the beam reaches awareness — the rest is not “dim”, it is <em>unattended</em>. This is inattentional blindness: counting basketball passes, a gorilla walks through.</p>
+        <div class="spotlight-stage" id="spotlightStage" aria-label="Interactive attention spotlight demo">
+          <span class="spot-obj" style="left:8%;top:14%">🔑</span><span class="spot-obj" style="left:30%;top:30%">📱</span>
+          <span class="spot-obj" style="left:55%;top:10%">🍎</span><span class="spot-obj" style="left:76%;top:26%">🦋</span>
+          <span class="spot-obj" style="left:14%;top:58%">🎧</span><span class="spot-obj" style="left:38%;top:66%">☕</span>
+          <span class="spot-obj" style="left:63%;top:55%">🚗</span><span class="spot-obj" style="left:84%;top:68%">🌙</span>
+          <span class="spot-obj" style="left:46%;top:40%">⭐</span><span class="spot-obj" style="left:70%;top:82%">🎲</span>
+          <div class="spotlight-beam" id="spotlightBeam"></div>
+        </div>
+        <p class="tiny">Try it: sweep slowly and notice how much you “didn’t see” a second ago. Attention is a narrow beam with a mind of its own — Lesson 3-3.</p>
+      </article>
+
+      <article class="think-card">
+        <p class="think-kicker" style="color:#2b50aa">● Memory — the pipeline</p>
+        <h3>Sense → hold → store → rebuild</h3>
+        <p class="think-task">A dot of experience travels the assembly line. Tap each station: most of life is edited out at encoding, and retrieval rebuilds the file every single time.</p>
+        <div class="mem-pipe" aria-hidden="true">
+          <div class="mem-track"><span class="mem-dot"></span></div>
+          <div class="mem-nodes">
+            <span>👁️<br>Senses</span><span>🔦<br>Attention</span><span>🧮<br>Working</span><span>🗄️<br>Long-term</span><span>💬<br>Recall</span>
+          </div>
+        </div>
+        <div class="mem-btns" role="group" aria-label="Memory pipeline stages">
+          <button type="button" class="mem-btn active" data-mem="0">1 · Senses</button>
+          <button type="button" class="mem-btn" data-mem="1">2 · Attention</button>
+          <button type="button" class="mem-btn" data-mem="2">3 · Working memory</button>
+          <button type="button" class="mem-btn" data-mem="3">4 · Long-term</button>
+          <button type="button" class="mem-btn" data-mem="4">5 · Recall</button>
+        </div>
+        <div class="mem-detail" id="memDetail"></div>
+      </article>
+
+      <article class="think-card dual-card">
+        <p class="think-kicker" style="color:#b97d05">● Two speeds — System 1 / System 2</p>
+        <h3>The bat, the ball and the trap</h3>
+        <div class="dual-q">A bat and ball cost <strong>$1.10</strong> together. The bat costs <strong>$1.00 more</strong> than the ball. How much is the ball?</div>
+        <div class="dual-panels" id="dualPanels">
+          <div class="dual-panel" data-dual="fast">
+            <span class="dual-badge fast">⚡ System 1 — gut answer</span>
+            <div class="dual-answer">10¢</div>
+            <p>Instant, confident, effortless — and wrong. The subtraction “1.10 − 1.00” feels like a finished thought.</p>
+          </div>
+          <div class="dual-panel" data-dual="slow" hidden>
+            <span class="dual-badge slow">🐢 System 2 — deliberate check</span>
+            <ol class="dual-steps"><li>Let ball = x. Then bat = x + 1.00.</li><li>x + (x + 1.00) = 1.10 → 2x = 0.10.</li><li>x = <strong>5¢</strong>. Check: 5¢ + $1.05 = $1.10 ✓</li></ol>
+            <p>Slow, effortful — and right. Most smart people get this wrong at first: intelligence is not the vaccine, checking is.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-small dual-toggle" id="dualToggle">🐢 Engage System 2 — check it</button>
+        <p class="tiny">Kahneman's two systems run every bias in Module 06. Lesson 6-1.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -175,6 +302,21 @@
   </div>
 </section>
 
+<!-- CONCEPT ATLAS -->
+<section id="concepts" class="section alt reveal">
+  <div class="wrap">
+    <p class="eyebrow dark">🔍 Concept atlas · Deep dives</p>
+    <h2 class="section-title">36 psychological concepts, in detail</h2>
+    <p class="section-sub">Beyond the lessons: the landmark ideas with their inventors, mechanisms, real examples and why they still matter. Filter by domain, search by name, open a deep dive — and jump straight into the linked lesson.</p>
+    <div class="path-tools">
+      <p class="section-sub" id="conceptCount" role="status"></p>
+      <input id="conceptSearch" type="search" placeholder="🔎 Search concepts… (try “helplessness” or “Vygotsky”)" aria-label="Search concepts">
+    </div>
+    <div class="chips" id="conceptChips" aria-label="Filter concepts by domain"></div>
+    <div class="concept-grid" id="conceptGrid"></div>
+  </div>
+</section>
+
 <!-- EXPERIMENTS -->
 <section id="experiments" class="section alt">
   <div class="wrap">
@@ -226,7 +368,7 @@
   <div class="wrap footer-grid">
     <div><a class="brand" href="#top"><span class="brand-mark">Ψ</span> Psyche<span>Lab</span></a><p>Psychology from zero to hero — brain, biases, personality &amp; beyond.</p></div>
     <nav aria-label="Footer">
-      <a href="#path">Learning path</a><a href="#brain">Brain explorer</a><a href="#ocean">Five Factor Lab</a><a href="#biases">Biases</a><a href="#experiments">Experiments</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
+      <a href="#gestalt">Gestalt playground</a><a href="#thinking">Thinking visuals</a><a href="#path">Learning path</a><a href="#brain">Brain explorer</a><a href="#ocean">Five Factor Lab</a><a href="#biases">Biases</a><a href="#concepts">Concept atlas</a><a href="#experiments">Experiments</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a>
     </nav>
     <p class="tiny">🌐 Live on GitHub Pages: <a href="https://science-wizard.github.io/Psychology/">science-wizard.github.io/Psychology</a><br>Source: <a href="https://github.com/Science-wizard/Psychology">github.com/Science-wizard/Psychology</a> · Built as a static site in <code>docs/</code> (main branch, /docs). Progress saves locally in your browser.</p>
   </div>
