@@ -29,6 +29,7 @@
   <nav class="topnav" aria-label="Main">
     <a href="#gestalt">Gestalt</a>
     <a href="#thinking">Thinking</a>
+    <a href="#reviews">Reviews</a>
     <a href="#lenses">Lenses</a>
     <a href="#path">Path</a>
     <a href="#brain">Brain</a>
@@ -122,6 +123,20 @@
     <div><span>02</span><h3>Try it</h3><p>Every lesson ends with a 2-minute exercise you can do today.</p></div>
     <div><span>03</span><h3>Explore labs</h3><p>Brain explorer, Five Factor radar lab, bias detective quiz.</p></div>
     <div><span>04</span><h3>Track progress</h3><p>Mark lessons complete — your journey saves in this browser.</p></div>
+  </div>
+</section>
+
+<!-- REVIEW QUEUE (spaced repetition) -->
+<section id="reviews" class="section review-section reveal">
+  <div class="wrap">
+    <p class="eyebrow dark">🧠 Spaced repetition · The forgetting curve</p>
+    <h2 class="section-title">Reviews, right on time</h2>
+    <p class="section-sub">Memory fades fastest in the first hours (Ebbinghaus), so passed lessons and concepts come back just before you'd forget them. Pass a check at 100% and its first review lands in <strong>12 hours</strong>, then 1 day, 3, 7, 16, 35, 90 days — each successful review pushes the next one further out. Miss one and it resets to 12 hours. This panel is your queue.</p>
+    <div class="review-panel" id="reviewPanel">
+      <div class="review-summary" id="reviewSummary">Loading your review queue…</div>
+      <div class="review-list" id="reviewList"></div>
+      <p class="tiny" id="reviewNext" style="margin-top:12px"></p>
+    </div>
   </div>
 </section>
 
@@ -275,7 +290,7 @@
   <div class="wrap">
     <p class="eyebrow dark">📖 Lesson reader</p>
     <h2 class="section-title">Your current lesson</h2>
-    <p class="section-sub">Click any lesson on the path below — or use next/previous. Mark it complete to light up your progress.</p>
+    <p class="section-sub">Click any lesson on the path below — or use next/previous. Every lesson ends with a Knowledge Check: score <strong>100% to unlock the next lesson</strong>. Miss one and the lesson asks you to review and retry — no skipping ahead.</p>
     <article class="reader" id="reader">
       <p class="reader-empty">Pick a lesson from the path below to begin. Module 01, Lesson 1 is a fine place to start.</p>
     </article>
@@ -292,6 +307,7 @@
       <input id="lessonSearch" type="search" placeholder="🔎 Search lessons… (try “memory” or “freud”)” aria-label="Search lessons">
     </div>
     <div id="modules"></div>
+    <p class="lock-msg" id="lockMsg" role="alert" hidden></p>
   </div>
 </section>
 
@@ -372,7 +388,7 @@
   <div class="wrap">
     <p class="eyebrow dark">🔍 Concept atlas · Deep dives</p>
     <h2 class="section-title">150 psychological concepts, in detail</h2>
-    <p class="section-sub">Psychology is an ocean — this atlas now holds 150 landmark ideas with their inventors, mechanisms, real examples and why they still matter. Tap an orbit, filter by domain, search by name, roll for a random deep dive — and jump straight into the linked lesson.</p>
+    <p class="section-sub">Psychology is an ocean — this atlas now holds 150 landmark ideas with their inventors, mechanisms, real examples and why they still matter. Concepts unlock <strong>in order</strong>: read the deep dive, pass its Concept Check at 100%, and the next concept opens. Tap an orbit, filter by domain, search by name, or roll for a random unlocked deep dive.</p>
     <div class="orbits-wrap" id="domainOrbits" aria-label="Concept counts by domain — tap to filter"></div>
     <div class="path-tools">
       <p class="section-sub" id="conceptCount" role="status"></p>
@@ -450,6 +466,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="quizdata.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

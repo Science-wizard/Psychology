@@ -53,53 +53,192 @@ $("#marquee").innerHTML = (words.concat(words)).map(w=>`<span>${w}</span><span>�
   size(); draw(); addEventListener("resize",size);
 })();
 
-/* ---------- progress ---------- */
-const KEY="psychlab-progress-v1";
-let done = new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
+/* ---------- mastery progress + spaced repetition ---------- */
+const KEY_V1="psychlab-progress-v1", KEY_V2="psychlab-mastery-v2";
+const SRS_INTERVALS=[12*3600e3, 86400e3, 3*86400e3, 7*86400e3, 16*86400e3, 35*86400e3, 90*86400e3];
+const SRS_LABELS=["12 hours","1 day","3 days","7 days","16 days","35 days","90 days"];
+function loadMastery(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY_V2)||"null");
+    if(raw) return {passedLessons:raw.passedLessons||[],readLessons:raw.readLessons||[],passedConcepts:raw.passedConcepts||[],srs:raw.srs||{},attempts:raw.attempts||{}};
+  }catch(e){}
+  let read=[];
+  try{ read=JSON.parse(localStorage.getItem(KEY_V1)||"[]"); }catch(e){}
+  return {passedLessons:[],readLessons:read,passedConcepts:[],srs:{},attempts:{}};
+}
+const MASTERY=loadMastery();
+let passedL=new Set(MASTERY.passedLessons), readL=new Set(MASTERY.readLessons), passedC=new Set(MASTERY.passedConcepts);
+let srsStore=MASTERY.srs, attemptsStore=MASTERY.attempts;
 const ALL_LESSONS = MODULES.flatMap(m=>m.lessons.map(l=>({...l,module:m})));
-function saveProgress(){ localStorage.setItem(KEY, JSON.stringify([...done])); }
+function saveMastery(){
+  localStorage.setItem(KEY_V2, JSON.stringify({passedLessons:[...passedL],readLessons:[...readL],passedConcepts:[...passedC],srs:srsStore,attempts:attemptsStore}));
+}
+function srsKey(kind,id){ return kind+":"+id; }
+function recordSRS(kind,id,passedAll){
+  const k=srsKey(kind,id);
+  attemptsStore[k]=(attemptsStore[k]||0)+1;
+  const now=Date.now();
+  if(passedAll){
+    const e=srsStore[k]||{stage:-1,reps:0,lapses:0};
+    e.stage=Math.min(SRS_INTERVALS.length-1,e.stage+1);
+    e.due=now+SRS_INTERVALS[e.stage]; e.last=now; e.reps=(e.reps||0)+1;
+    srsStore[k]=e;
+  }else{
+    const e=srsStore[k];
+    if(e){ e.stage=0; e.due=now+SRS_INTERVALS[0]; e.last=now; e.lapses=(e.lapses||0)+1; }
+  }
+  saveMastery();
+}
+function srsInfo(kind,id){ return srsStore[srsKey(kind,id)]||null; }
+function isDue(kind,id){ const e=srsInfo(kind,id); return !!e && e.due<=Date.now(); }
+function humanUntil(ts){
+  const d=ts-Date.now();
+  if(d<=0) return "due now";
+  const m=Math.round(d/60000);
+  if(m<60) return "in "+m+" min";
+  const h=Math.round(d/3600000);
+  if(h<48) return "in "+h+" h";
+  return "in "+Math.round(h/24)+" d";
+}
+function humanOverdue(ts){
+  const d=Date.now()-ts;
+  if(d<3600000) return Math.max(1,Math.round(d/60000))+" min overdue";
+  if(d<48*3600000) return Math.round(d/3600000)+" h overdue";
+  return Math.round(d/86400000)+" d overdue";
+}
+function lessonFrontierIdx(){ const i=ALL_LESSONS.findIndex(l=>!passedL.has(l.id)); return i<0?ALL_LESSONS.length:i; }
+function isLessonUnlocked(idx){
+  const l=ALL_LESSONS[idx]; if(!l) return false;
+  return passedL.has(l.id)||readL.has(l.id)||idx===lessonFrontierIdx();
+}
+function conceptFrontierIdx(){ if(typeof CONCEPTS==="undefined") return 0; const i=CONCEPTS.findIndex((c,j)=>!passedC.has(j)); return i<0?CONCEPTS.length:i; }
+function isConceptUnlocked(i){ return passedC.has(i)||i===conceptFrontierIdx(); }
+function showLockMsg(text){
+  const el=$("#lockMsg"); if(!el) return;
+  el.hidden=false; el.textContent=text;
+  el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+}
 function refreshProgress(){
-  const pct = Math.round(done.size/ALL_LESSONS.length*100);
+  const pct = Math.round(passedL.size/ALL_LESSONS.length*100);
   $("#chipPct").textContent = pct+"%";
   $("#chipBar").style.width = pct+"%";
-  $("#pathProgress").textContent = `${done.size} of ${ALL_LESSONS.length} lessons complete (${pct}%)` + (done.size===ALL_LESSONS.length ? " — 🏆 Course complete, hero!" : "");
+  const cTxt = (typeof CONCEPTS!=="undefined") ? ` · ${passedC.size}/${CONCEPTS.length} concepts mastered` : "";
+  $("#pathProgress").textContent = `${passedL.size} of ${ALL_LESSONS.length} lessons mastered at 100% (${pct}%) · ${readL.size} read before testing existed${cTxt}` + (passedL.size===ALL_LESSONS.length ? " — 🏆 Course complete, hero!" : "");
+  if(typeof renderReviews==="function") renderReviews();
+}
+
+/* ---------- generic mastery quiz widget ---------- */
+function seededShuffle(arr, seedStr){
+  let h=2166136261;
+  for(let i=0;i<seedStr.length;i++){ h^=seedStr.charCodeAt(i); h=Math.imul(h,16777619); }
+  let s=h>>>0;
+  const rnd=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; };
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function normalizeQ(q, seedStr){
+  const opts=q[1].map((t,i)=>({t:t,correct:i===q[2]}));
+  const sh=seededShuffle(opts, seedStr+"|"+q[0]);
+  return {q:q[0], opts:sh.map(o=>o.t), a:sh.findIndex(o=>o.correct), why:q[3]};
+}
+function mountQuiz(container, questions, onDone){
+  if(!container) return;
+  let answered=0, correctCount=0, finished=false;
+  container.innerHTML=questions.map((qq,qi)=>`
+    <div class="mq" data-mq="${qi}">
+      <p class="mq-q"><b>Q${qi+1}.</b> ${esc(qq.q)}</p>
+      <div class="mq-opts">${qq.opts.map((o,oi)=>`<button type="button" class="mq-opt" data-oi="${oi}">${"ABCD"[oi]} · ${esc(o)}</button>`).join("")}</div>
+      <p class="mq-why" hidden></p>
+    </div>`).join("");
+  container.querySelectorAll(".mq").forEach((box,qi)=>{
+    const qq=questions[qi];
+    box.querySelectorAll(".mq-opt").forEach(btn=>btn.addEventListener("click",()=>{
+      if(box.dataset.locked||finished) return;
+      box.dataset.locked="1";
+      const pick=+btn.dataset.oi, isRight=pick===qq.a;
+      box.querySelectorAll(".mq-opt").forEach((b,bi)=>{
+        b.disabled=true;
+        if(bi===qq.a) b.classList.add("correct");
+        else if(bi===pick) b.classList.add("wrong");
+      });
+      const why=box.querySelector(".mq-why");
+      why.hidden=false;
+      why.className="mq-why "+(isRight?"ok":"bad");
+      why.innerHTML=`<strong>${isRight?"✓ Correct.":"✗ Not quite."}</strong> ${esc(qq.why)}`;
+      answered++; if(isRight) correctCount++;
+      if(answered===questions.length){
+        finished=true;
+        const wrapEl=container.closest("[data-quizwrap]");
+        const resultEl=wrapEl ? (wrapEl.querySelector("[data-quiz-result]")||wrapEl.querySelector("[data-cquiz-result]")) : null;
+        if(onDone) onDone(correctCount===questions.length, resultEl, correctCount, questions.length);
+      }
+    }));
+  });
+}
+function srsStatusText(kind,id){
+  const e=srsInfo(kind,id);
+  if(!e) return "";
+  if(e.due<=Date.now()) return `🔁 Review due now (${humanOverdue(e.due)}) — pass to push it out to ${SRS_LABELS[Math.min(6,e.stage+1)]}.`;
+  return `✓ Mastered · next review ${humanUntil(e.due)} (stage ${e.stage+1}/7). Retaking now still counts as a rep.`;
 }
 
 /* ---------- modules + search ---------- */
 let activeLessonId = null;
 function renderModules(filter=""){
   const f = filter.trim().toLowerCase();
+  const frontier = lessonFrontierIdx();
   $("#modules").innerHTML = MODULES.map(m=>{
     const lessons = m.lessons.filter(l=>!f || (l.title+" "+l.intro+" "+m.title).toLowerCase().includes(f));
     if(f && !lessons.length) return "";
-    const mDone = m.lessons.filter(l=>done.has(l.id)).length;
+    const mDone = m.lessons.filter(l=>passedL.has(l.id)).length;
     const pct = Math.round(mDone/m.lessons.length*100);
-    const cards = lessons.map(l=>`
-      <button type="button" class="lesson-card ${l.id===activeLessonId?"active":""}" data-lesson="${l.id}">
-        <span class="l-top"><span>Lesson ${l.id} · ${l.mins} min</span><span class="${done.has(l.id)?"l-done":""}">${done.has(l.id)?"✓ Done":"○ Open"}</span></span>
+    const cards = lessons.map(l=>{
+      const gi=ALL_LESSONS.findIndex(x=>x.id===l.id);
+      const locked=!isLessonUnlocked(gi);
+      const status = passedL.has(l.id) ? "✓ Mastered 100%" : readL.has(l.id) ? "✓ Read — pass quiz" : locked ? "🔒 Locked" : "○ Open";
+      return `
+      <button type="button" class="lesson-card ${l.id===activeLessonId?"active":""} ${locked?"locked":""}" data-lesson="${l.id}" ${locked?`aria-disabled="true" title="Pass the current lesson quiz at 100% to unlock"`:""}>
+        <span class="l-top"><span>Lesson ${l.id} · ${l.mins} min</span><span class="${passedL.has(l.id)?"l-done":""}">${status}</span></span>
         <span class="l-title">${esc(l.title)}</span>
         <span class="l-intro">${esc(l.intro)}</span>
-      </button>`).join("");
+      </button>`;}).join("");
     return `<section class="module">
       <div class="module-head" style="border-left-color:${m.color}">
         <span class="module-num">${m.num}</span>
         <span class="module-icon">${m.icon}</span>
         <div><h3>${esc(m.title)}</h3><p>${esc(m.subtitle)}</p></div>
-        <span class="module-prog">${mDone}/${m.lessons.length} done<br><span class="module-tag" style="background:${m.color};margin-left:0">${esc(m.tag)}</span></span>
+        <span class="module-prog">${mDone}/${m.lessons.length} mastered<br><span class="module-tag" style="background:${m.color};margin-left:0">${esc(m.tag)}</span></span>
       </div>
       <div class="module-bar"><i style="width:${pct}%;background:${m.color}"></i></div>
       <div class="lessons">${cards}</div>
     </section>`;
   }).join("") || `<p class="no-results">No lessons match “${esc(filter)}”. Try “memory”, “bias” or “brain”.</p>`;
-  $$("[data-lesson]").forEach(b=>b.addEventListener("click",()=>openLesson(b.dataset.lesson,true)));
+  $$("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.lesson; const gi=ALL_LESSONS.findIndex(x=>x.id===id);
+    if(!isLessonUnlocked(gi)){
+      const fr=ALL_LESSONS[lessonFrontierIdx()];
+      showLockMsg(`🔒 Lesson ${id} is locked. Pass the Knowledge Check for Lesson ${fr?fr.id:"—"} (${esc(fr?fr.title:"")}) at 100% to unlock the next lesson.`);
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      return;
+    }
+    openLesson(id,true);
+  }));
 }
 $("#lessonSearch").addEventListener("input",e=>renderModules(e.target.value));
 
 /* ---------- lesson reader ---------- */
 function openLesson(id, scroll){
   const idx = ALL_LESSONS.findIndex(l=>l.id===id); if(idx<0) return;
+  if(!isLessonUnlocked(idx)){
+    const fr=ALL_LESSONS[lessonFrontierIdx()];
+    showLockMsg(`🔒 Lesson ${id} is locked. Pass the Knowledge Check for Lesson ${fr?fr.id:"—"} at 100% first — that's the rule that unlocks the next lesson.`);
+    return;
+  }
   const l = ALL_LESSONS[idx]; activeLessonId = id;
-  const isDone = done.has(id);
+  const isPassed = passedL.has(id);
+  const lqs = (typeof LESSON_QUIZ!=="undefined" && LESSON_QUIZ[id]) ? LESSON_QUIZ[id].map(q=>normalizeQ(q,"L"+id)) : [];
   $("#reader").innerHTML = `
     <div class="reader-head">
       <div>
@@ -107,6 +246,7 @@ function openLesson(id, scroll){
         <h3>${esc(l.title)}</h3>
         <p class="intro">${esc(l.intro)}</p>
       </div>
+      <span class="mastery-pill ${isPassed?"passed":""}" id="masteryPill">${isPassed?"✓ Mastered at 100%":"🔒 Next lesson locked until 100%"}</span>
     </div>
     ${l.body.map(p=>`<p class="body">${p}</p>`).join("")}
     <div class="reader-grid">
@@ -116,19 +256,41 @@ function openLesson(id, scroll){
     <div class="mini-card myth"><h4>🕵️ Myth vs fact</h4><p><strong>Myth:</strong> ${esc(l.myth)}<br><strong>Fact:</strong> ${esc(l.fact)}</p></div>
     <h4 style="margin:22px 0 0;font-family:'Space Grotesk'">🔑 Key terms</h4>
     <div class="terms">${l.terms.map(t=>`<span class="term-chip"><b>${esc(t[0])}</b> — ${esc(t[1])}</span>`).join("")}</div>
+
+    <div class="mastery-box" id="lessonQuizBox" data-quizwrap>
+      <h4>✍️ Knowledge Check — score 100% to unlock the next lesson</h4>
+      <p class="tiny" style="margin:0 0 4px">First click on each question counts · all ${lqs.length} must be correct. ${isPassed?("<strong>Review mode:</strong> "+esc(srsStatusText("L",id))):"Miss one and you'll review the lesson and retry — the next lesson stays locked until it's perfect."}</p>
+      <div data-quiz="lesson"></div>
+      <div class="mastery-result" data-quiz-result></div>
+    </div>
+
     <div class="reader-actions">
       <button type="button" class="btn btn-nav btn-small" id="prevBtn" ${idx===0?"disabled":""}>← Previous</button>
-      <button type="button" class="btn btn-done btn-small ${isDone?"done":""}" id="doneBtn">${isDone?"✓ Completed — tap to undo":"Mark complete ✓"}</button>
       <span class="spacer"></span>
-      <button type="button" class="btn btn-nav btn-small" id="nextBtn" ${idx===ALL_LESSONS.length-1?"disabled":""}>Next lesson →</button>
+      <button type="button" class="btn btn-nav btn-small" id="nextBtn" ${idx===ALL_LESSONS.length-1||!isPassed?"disabled":""} title="${isPassed?"":"Score 100% on the Knowledge Check to unlock"}">${idx===ALL_LESSONS.length-1?"🏆 Final lesson":"Next lesson →"}</button>
     </div>`;
-  $("#doneBtn").addEventListener("click",()=>{
-    if(done.has(id)) done.delete(id); else done.add(id);
-    saveProgress(); refreshProgress(); renderModules($("#lessonSearch").value); openLesson(id,false);
-  });
+  const mountLessonQuiz=()=>{
+    mountQuiz($("#reader").querySelector('[data-quiz="lesson"]'), lqs, (allRight, resultEl)=>{
+      recordSRS("L", id, allRight);
+      if(allRight){
+        passedL.add(id);
+        saveMastery(); refreshProgress(); renderModules($("#lessonSearch").value);
+        const pill=$("#masteryPill"); if(pill){ pill.textContent="✓ Mastered at 100%"; pill.classList.add("passed"); }
+        const next=$("#nextBtn"); if(next && idx<ALL_LESSONS.length-1){ next.disabled=false; next.title=""; }
+        if(resultEl) resultEl.innerHTML=`<div class="pass-banner"><b>🏆 100% — lesson mastered!</b> Next lesson unlocked. First spaced review scheduled ${humanUntil((srsInfo("L",id)||{}).due||Date.now())} — the forgetting curve, beaten on schedule.${idx<ALL_LESSONS.length-1?` <button type="button" class="btn btn-small btn-primary" id="passNextBtn" style="margin-left:10px">Next lesson →</button>`:""}</div>`;
+        const nb=$("#passNextBtn"); if(nb) nb.addEventListener("click",()=>openLesson(ALL_LESSONS[idx+1].id,true));
+      }else{
+        if(!isPassed){ const next=$("#nextBtn"); if(next) next.disabled=true; }
+        if(resultEl) resultEl.innerHTML=`<div class="fail-banner"><b>Not yet — ${""}the next lesson stays locked.</b> Re-read the lesson above (especially the highlighted example/myth), then retry until it's perfect. <button type="button" class="btn btn-small" id="retryLessonBtn" style="margin-left:10px">📖 Review lesson & retry</button></div>`;
+        const rb=$("#retryLessonBtn"); if(rb) rb.addEventListener("click",()=>{ openLesson(id,false); const r=$("#reader"); if(r) r.scrollIntoView({behavior:"smooth",block:"start"}); });
+      }
+      renderReviews();
+    });
+  };
+  mountLessonQuiz();
   const prev=$("#prevBtn"), next=$("#nextBtn");
   if(prev) prev.addEventListener("click",()=>openLesson(ALL_LESSONS[idx-1].id,true));
-  if(next) next.addEventListener("click",()=>openLesson(ALL_LESSONS[idx+1].id,true));
+  if(next) next.addEventListener("click",()=>{ if(passedL.has(id)) openLesson(ALL_LESSONS[idx+1].id,true); });
   renderModules($("#lessonSearch").value);
   if(scroll) $("#lesson").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -475,6 +637,44 @@ $$(".mem-btn").forEach(b=>b.addEventListener("click",()=>renderMem(+b.dataset.me
   });
 })();
 
+/* ---------- reviews (spaced repetition queue) ---------- */
+function renderReviews(){
+  const summary=$("#reviewSummary"), list=$("#reviewList"), nextEl=$("#reviewNext"); if(!summary||!list) return;
+  const now=Date.now(); const items=[];
+  passedL.forEach(id=>{ const e=srsInfo("L",id); if(e){ const l=ALL_LESSONS.find(x=>x.id===id); items.push({kind:"L",id:id,label:l?("Lesson "+id+" · "+l.title):id,icon:"📖",due:e.due,stage:e.stage}); }});
+  passedC.forEach(gi=>{ const e=srsInfo("C",gi); if(e&&typeof CONCEPTS!=="undefined"&&CONCEPTS[gi]) items.push({kind:"C",id:gi,label:"Concept · "+CONCEPTS[gi].name,icon:CONCEPTS[gi].icon,due:e.due,stage:e.stage}); });
+  const due=items.filter(i=>i.due<=now).sort((a,b)=>a.due-b.due);
+  const upcoming=items.filter(i=>i.due>now).sort((a,b)=>a.due-b.due);
+  if(!items.length){ summary.innerHTML="No reviews scheduled yet — pass any lesson or concept check at 100% and its first review lands in <strong>12 hours</strong>."; }
+  else if(due.length){ summary.innerHTML=`<span class="due-num">${due.length}</span> review${due.length>1?"s":""} due now — pass each at 100% to push it further down the forgetting curve.`; }
+  else{ summary.innerHTML=`🎉 Nothing due right now. Next review ${humanUntil(upcoming[0].due)}.`; }
+  list.innerHTML=due.map(it=>`<div class="review-item"><span class="r-icon">${it.icon}</span><div class="r-main"><b>${esc(it.label)}</b><span>${humanOverdue(it.due)} · stage ${it.stage+1}/7 · pass to reach ${SRS_LABELS[Math.min(6,it.stage+1)]}</span></div><button type="button" class="btn btn-small btn-primary" data-review="${it.kind}:${it.id}">Start review →</button></div>`).join("");
+  if(nextEl) nextEl.textContent = upcoming.length ? "Coming up: "+upcoming.slice(0,3).map(u=>u.label+" ("+humanUntil(u.due)+")").join(" · ") : (items.length ? "All caught up — keep passing checks to extend intervals toward 90 days." : "Intervals after each pass: 12h → 1d → 3d → 7d → 16d → 35d → 90d. Miss a review and it resets to 12h.");
+  list.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>{
+    const parts=b.dataset.review.split(":");
+    if(parts[0]==="L"){ openLesson(parts[1],true); setTimeout(()=>{ const q=$("#lessonQuizBox"); if(q) q.scrollIntoView({behavior:"smooth",block:"center"}); },120); }
+    else{ const gi=+parts[1]; conceptCat="All"; conceptQuery=""; const si=$("#conceptSearch"); if(si) si.value=""; renderConcepts(); openConceptCard(gi); }
+  }));
+}
+function openConceptCard(gi){
+  let card=document.querySelector(`.concept-card[data-cindex="${gi}"]`);
+  if(!card){ conceptCat="All"; conceptQuery=""; const si=$("#conceptSearch"); if(si) si.value=""; renderConcepts(); card=document.querySelector(`.concept-card[data-cindex="${gi}"]`); }
+  if(!card) return;
+  card.classList.add("open");
+  const b=card.querySelector("[data-cdeep]"); if(b) b.textContent="Close ↑";
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function conceptQuestions(gi){
+  const c=CONCEPTS[gi]; const qs=[];
+  if(typeof CONCEPT_QUIZ!=="undefined" && CONCEPT_QUIZ[gi]) qs.push(normalizeQ(CONCEPT_QUIZ[gi],"C"+gi+"H"));
+  const pool=CONCEPTS.map((x,j)=>j).filter(j=>j!==gi&&CONCEPTS[j].domain===c.domain);
+  const start=(gi*3)%Math.max(1,pool.length); const picks=[];
+  for(let k=1;k<=3&&pool.length;k++) picks.push(CONCEPTS[pool[(start+k)%pool.length]].name);
+  const gen=[`Which concept is described as: “${c.tag}”?`,[c.name,...picks],0,`${c.name} — ${c.tag}.`];
+  qs.push(normalizeQ(gen,"C"+gi+"G"));
+  return qs;
+}
+
 /* ---------- concept atlas ---------- */
 const CONCEPT_COLORS={"Foundations":"#5b4bc4","Gestalt & Perception":"#e94f37","Brain & Body":"#2b50aa","Learning":"#0e9a7b","Memory & Thinking":"#3e9bd6","Personality":"#8a5fc0","Social":"#d97b16","Development":"#d84f8a","Motivation & Emotion":"#b97d05","Therapy & Wellbeing":"#0b6e54"};
 let conceptCat="All", conceptQuery="";
@@ -484,27 +684,58 @@ function renderConcepts(){
   $("#conceptChips").innerHTML=domains.map(d=>{const n=d==="All"?CONCEPTS.length:CONCEPTS.filter(c=>c.domain===d).length;return `<button type="button" class="chip ${d===conceptCat?"active":""}" data-cdomain="${esc(d)}">${esc(d)} · ${n}</button>`;}).join("");
   $$("#conceptChips .chip").forEach(ch=>ch.addEventListener("click",()=>{conceptCat=ch.dataset.cdomain;renderConcepts();}));
   const q=conceptQuery.trim().toLowerCase();
-  const list=CONCEPTS.filter(c=>(conceptCat==="All"||c.domain===conceptCat)&&(!q||(c.name+" "+c.tag+" "+c.deep+" "+c.domain).toLowerCase().includes(q)));
-  $("#conceptCount").textContent=`Showing ${list.length} of ${CONCEPTS.length} concepts`+(conceptCat!=="All"?` · ${conceptCat}`:"");
-  grid.innerHTML=list.map((c,i)=>`
-    <article class="concept-card" style="--domain:${CONCEPT_COLORS[c.domain]||"#5b4bc4"}">
-      <div class="concept-top"><span class="concept-icon">${c.icon}</span><span class="concept-domain">${esc(c.domain)}</span></div>
+  const list=CONCEPTS.filter(c=>(conceptCat==="All"||c.domain===conceptCat)&&(!q||(c.name+" "+c.tag+" "+c.domain).toLowerCase().includes(q)));
+  $("#conceptCount").textContent=`Showing ${list.length} of ${CONCEPTS.length} concepts · ${passedC.size}/${CONCEPTS.length} mastered`+(conceptCat!=="All"?` · ${conceptCat}`:"");
+  grid.innerHTML=list.map(c=>{
+    const gi=CONCEPTS.indexOf(c);
+    const locked=!isConceptUnlocked(gi), passed=passedC.has(gi);
+    const prevName=gi>0?CONCEPTS[gi-1].name:"";
+    const deepLabel=passed?"Review deep dive ↓":"Read & test ↓";
+    return `
+    <article class="concept-card ${locked?"locked":""}" data-cindex="${gi}" style="--domain:${CONCEPT_COLORS[c.domain]||"#5b4bc4"}">
+      <div class="concept-top"><span class="concept-icon">${c.icon}</span><span class="badges">${passed?`<span class="mastered-badge">✓ Mastered</span>`:locked?`<span class="lock-badge">🔒 Locked</span>`:""}<span class="concept-domain">${esc(c.domain)}</span></span></div>
       <h3>${esc(c.name)}</h3><p class="concept-tag">${esc(c.tag)}</p>
-      <div class="concept-body">
-        <p>${esc(c.deep)}</p>
-        <p class="c-example"><b>Example:</b> ${esc(c.example)}</p>
-        <p class="c-why"><b>Why it matters:</b> ${esc(c.why)}</p>
-      </div>
+      ${locked?`<p class="locked-note">🔒 Locked — pass the Concept Check for “${esc(prevName)}” at 100% to unlock this concept.</p>`
+      :`<div class="concept-body">
+          <p>${esc(c.deep)}</p>
+          <p class="c-example"><b>Example:</b> ${esc(c.example)}</p>
+          <p class="c-why"><b>Why it matters:</b> ${esc(c.why)}</p>
+          <div class="concept-quiz" data-quizwrap>
+            <h5>✍️ Concept check — 100% completes this concept</h5>
+            <p class="tiny" style="margin:0">${passed?esc(srsStatusText("C",gi)):"2 questions · first click counts · miss one and you review & retry — the next concept stays locked."}</p>
+            <div data-cquiz="${gi}"></div>
+            <div class="mastery-result" data-cquiz-result="${gi}">${passed?`<div class="pass-banner"><b>✓ Mastered at 100%.</b>${gi<CONCEPTS.length-1?` <button type="button" class="btn btn-small btn-primary" data-nextc="${gi}" style="margin-left:10px">Next concept →</button>`:" 🏆 Final concept mastered!"}</div>`:""}</div>
+          </div>
+        </div>`}
       <div class="concept-actions">
-        <button type="button" class="btn btn-small" data-cdeep="${CONCEPTS.indexOf(c)}">Deep dive ↓</button>
-        ${c.lesson?`<button type="button" class="btn btn-small btn-nav" data-clesson="${c.lesson}">Lesson ${c.lesson} →</button>`:""}
+        <button type="button" class="btn btn-small" data-cdeep="${gi}" data-label="${deepLabel}" ${locked?"disabled":""}>${locked?"🔒 Locked":deepLabel}</button>
+        ${!locked&&c.lesson?`<button type="button" class="btn btn-small btn-nav" data-clesson="${c.lesson}">Lesson ${c.lesson} →</button>`:""}
       </div>
-    </article>`).join("")||`<p class="no-results" style="padding:0">No concepts match. Try “memory”, “Bandura” or “stress”.</p>`;
+    </article>`;}).join("")||`<p class="no-results" style="padding:0">No concepts match. Try “memory”, “Bandura” or “stress”.</p>`;
   grid.querySelectorAll("[data-cdeep]").forEach(btn=>btn.addEventListener("click",()=>{
     const card=btn.closest(".concept-card"); const open=card.classList.toggle("open");
-    btn.textContent=open?"Close ↑":"Deep dive ↓";
+    btn.textContent=open?"Close ↑":btn.dataset.label;
   }));
   grid.querySelectorAll("[data-clesson]").forEach(btn=>btn.addEventListener("click",()=>openLesson(btn.dataset.clesson,true)));
+  grid.querySelectorAll("[data-cquiz]").forEach(box=>{
+    const gi=+box.dataset.cquiz;
+    mountQuiz(box, conceptQuestions(gi), (allRight, resultEl)=>{
+      recordSRS("C", gi, allRight);
+      if(allRight){
+        passedC.add(gi); saveMastery();
+        renderConcepts();
+        const card=document.querySelector(`.concept-card[data-cindex="${gi}"]`);
+        if(card){ card.classList.add("open"); const b=card.querySelector("[data-cdeep]"); if(b) b.textContent="Close ↑"; card.scrollIntoView({behavior:"smooth",block:"center"}); }
+        refreshProgress();
+      }else{
+        if(resultEl) resultEl.innerHTML=`<div class="fail-banner"><b>Not yet — concept stays incomplete and the next stays locked.</b> Re-read the deep dive above, then retry. <button type="button" class="btn btn-small" id="cretry-${gi}" style="margin-left:10px">↺ Retry check</button></div>`;
+        const rb=resultEl?resultEl.querySelector("button"):null;
+        if(rb) rb.addEventListener("click",()=>{ renderConcepts(); openConceptCard(gi); });
+      }
+      renderReviews();
+    });
+  });
+  grid.querySelectorAll("[data-nextc]").forEach(b=>b.addEventListener("click",()=>openConceptCard(+b.dataset.nextc+1)));
   renderDomainOrbits();
 }
 const cs=$("#conceptSearch"); if(cs) cs.addEventListener("input",e=>{conceptQuery=e.target.value;renderConcepts();});
@@ -656,11 +887,12 @@ function renderMaturity(){
 const cr=$("#conceptRandom");
 if(cr) cr.addEventListener("click",()=>{
   if(typeof CONCEPTS==="undefined") return;
-  const idx=Math.floor(Math.random()*CONCEPTS.length);
+  const pool=CONCEPTS.map((c,i)=>i).filter(i=>isConceptUnlocked(i));
+  if(!pool.length) return;
+  const idx=pool[Math.floor(Math.random()*pool.length)];
   conceptCat="All"; conceptQuery=""; const si=$("#conceptSearch"); if(si) si.value="";
   renderConcepts();
-  const cards=$$(".concept-card"); const card=cards[idx];
-  if(card){ card.classList.add("open"); const b=card.querySelector("[data-cdeep]"); if(b) b.textContent="Close ↑"; card.scrollIntoView({behavior:"smooth",block:"center"}); }
+  openConceptCard(idx);
 });
 
 /* ---------- domain orbits (atlas visual) ---------- */

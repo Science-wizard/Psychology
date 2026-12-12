@@ -465,3 +465,48 @@ footer p{color:#8f89b8;font-size:.92rem}
 @media(max-width:1080px){
   .habit-grid{grid-template-columns:1fr}
 }
+
+/* ---------- mastery quizzes, gating & reviews ---------- */
+.mastery-box{margin-top:26px;border:2px solid var(--ink);border-radius:var(--radius);background:var(--cream);box-shadow:var(--shadow-sm);padding:24px}
+.mastery-box h4{font-family:Fraunces,serif;font-size:1.35rem;margin:0 0 6px}
+.mq{border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:16px 18px;margin-top:14px}
+.mq-q{margin:0 0 12px;font-weight:600}
+.mq-opts{display:grid;gap:8px}
+.mq-opt{text-align:left;padding:11px 14px;border:2px solid var(--ink);border-radius:11px;background:var(--paper);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.mq-opt:hover:not(:disabled){box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.mq-opt.correct{border-color:#0b6e54;background:#dcf5ec}
+.mq-opt.wrong{border-color:#b02a3c;background:#fdebee}
+.mq-opt:disabled{cursor:default;opacity:.9}
+.mq-why{margin:12px 0 0;font-size:.92rem;background:var(--cream);border-radius:10px;padding:10px 13px}
+.mq-why.ok{background:#dcf5ec}.mq-why.bad{background:#fdebee}
+.mastery-result{margin-top:16px}
+.pass-banner,.fail-banner{border:2px solid var(--ink);border-radius:14px;padding:16px 18px;font-size:.96rem}
+.pass-banner{background:#dcf5ec}
+.fail-banner{background:#fdebee}
+.pass-banner b,.fail-banner b{font-family:"Space Grotesk"}
+.mastery-pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;border:2px solid var(--ink);border-radius:99px;padding:7px 14px;background:#ffefcf}
+.mastery-pill.passed{background:#dcf5ec}
+.btn-nav:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.lesson-card.locked{opacity:.62;border-style:dashed}
+.lesson-card.locked .l-title::after{content:" 🔒"}
+.lock-msg{margin-top:18px;border:2px solid var(--ink);background:#fdebee;border-radius:12px;padding:12px 16px;font-weight:700;font-size:.93rem}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s ease 2}
+.review-section{background:var(--paper);background-image:var(--dots);background-size:22px 22px}
+.review-panel{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-top:28px}
+.review-summary{font-size:1.08rem;font-weight:700;margin:0}
+.review-summary .due-num{font-family:Fraunces,serif;font-size:2rem;font-weight:800;color:var(--red)}
+.review-list{display:grid;gap:10px;margin-top:16px}
+.review-item{display:flex;align-items:center;gap:14px;border:2px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--cream);flex-wrap:wrap}
+.review-item .r-icon{font-size:1.5rem}
+.review-item .r-main{flex:1;min-width:200px}
+.review-item .r-main b{display:block;font-family:"Space Grotesk"}
+.review-item .r-main span{font-size:.85rem;color:var(--muted)}
+.concept-card.locked{opacity:.72;border-style:dashed;background:repeating-linear-gradient(135deg,var(--card) 0 14px,#f3ead6 14px 28px)}
+.mastered-badge{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#06382a;background:#a9e8cf;border:1.5px solid var(--ink);padding:4px 10px;border-radius:99px}
+.lock-badge{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#6f6a86;border:1.5px solid var(--ink);padding:4px 10px;border-radius:99px}
+.concept-top .badges{margin-left:auto;display:flex;gap:6px;align-items:center}
+.concept-quiz{margin-top:16px;border-top:2px dashed var(--ink);padding-top:14px}
+.concept-quiz h5{margin:0 0 4px;font-family:"Space Grotesk";font-size:1rem}
+.locked-note{margin-top:12px;font-weight:700;font-size:.93rem;background:#ffefcf;border:2px solid var(--ink);border-radius:10px;padding:10px 13px}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
